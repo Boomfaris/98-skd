@@ -1,0 +1,2577 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulasi SKD 98 Akademi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .font-mono-timer {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Custom scrollbar untuk panel navigasi soal */
+    .nav-grid-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .nav-grid-scroll::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 8px;
+    }
+    .nav-grid-scroll::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 8px;
+    }
+    .nav-grid-scroll::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== 1. HALAMAN IDENTITAS PESERTA ==================== -->
+  <div id="screen-login" class="flex-1 flex items-center justify-center p-4 bg-gradient-to-br from-[#0f294a] via-[#163a68] to-[#1d4ed8]">
+    <div class="w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
+      <!-- Banner Header -->
+      <div class="bg-[#0f294a] text-white p-6 sm:p-8 text-center relative overflow-hidden">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold tracking-wider uppercase mb-3">
+          <span>#NAIKLEVEL BERSAMA 98</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">MODUL LATIHAN SKD FINAL - A</h1>
+        <p class="text-blue-200 text-sm sm:text-base mt-1 font-medium">Simulasi Computer Assisted Test (CAT) &bull; Standar Penilaian PKD TNI / BKN</p>
+        <div class="mt-5 grid grid-cols-3 gap-2 sm:gap-4 max-w-md mx-auto text-xs sm:text-sm">
+          <div class="bg-white/10 backdrop-blur-sm rounded-xl p-2.5 border border-white/10">
+            <div class="font-bold text-white text-base sm:text-lg">30 Soal</div>
+            <div class="text-blue-200">TWK (PG: 65)</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-xl p-2.5 border border-white/10">
+            <div class="font-bold text-white text-base sm:text-lg">35 Soal</div>
+            <div class="text-blue-200">TIU (PG: 80)</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-xl p-2.5 border border-white/10">
+            <div class="font-bold text-white text-base sm:text-lg">45 Soal</div>
+            <div class="text-blue-200">TKP (PG: 166)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Peserta -->
+      <form id="form-start" class="p-6 sm:p-8 space-y-5">
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs sm:text-sm text-amber-900 flex items-start gap-3">
+          <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <div>
+            <span class="font-bold">Ketentuan Simulasi:</span> Total waktu pengerjaan adalah <span class="font-bold underline">100 Menit</span> untuk 110 soal. TWK &amp; TIU bernilai 5 (benar) / 0 (salah/kosong). TKP bernilai skala 1 sampai 5 di setiap pilihan sesuai karakteristik PKD TNI.
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label for="input-nama" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Lengkap Peserta</label>
+            <input type="text" id="input-nama" required value="Muhamad Faris Wijaya" placeholder="Masukkan nama lengkap Anda"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none text-slate-900 font-medium transition" />
+          </div>
+          <div>
+            <label for="input-nomor" class="block text-sm font-semibold text-slate-700 mb-1.5">Nomor Peserta</label>
+            <input type="text" id="input-nomor" required value="KC2026-0110" placeholder="Contoh: KC2026-0110"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none text-slate-900 font-medium transition" />
+          </div>
+          <div>
+            <label for="input-kelas" class="block text-sm font-semibold text-slate-700 mb-1.5">Program / Kelas</label>
+            <input type="text" id="input-kelas" required value="Intensif SKD / PKD 2026" placeholder="Contoh: Intensif SKD / PKD"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none text-slate-900 font-medium transition" />
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <button type="submit"
+            class="w-full py-3.5 px-6 rounded-xl bg-[#1d4ed8] hover:bg-blue-800 active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-blue-600/30 transition flex items-center justify-center gap-2 cursor-pointer">
+            <span>MULAI UJIAN SEKARANG (100 MENIT)</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+
+        <p class="text-center text-xs text-slate-400">
+          98 Akademi &bull; Amanah &bull; Profesional &bull; Berkompeten
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 2. HALAMAN UJIAN CAT ==================== -->
+  <div id="screen-exam" class="hidden flex-1 flex flex-col">
+    <!-- Top Bar Header -->
+    <header class="bg-[#0f294a] text-white shadow-md sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand & Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center font-extrabold text-xl shadow-inner border border-blue-400/40">
+            K
+          </div>
+          <div>
+            <h1 class="font-bold text-sm sm:text-base tracking-wide leading-tight">SIMULASI CAT SKD FINAL A - 98 AKADEMI</h1>
+            <div class="text-xs text-blue-200 flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-0.5">
+              <span id="header-nama" class="font-semibold text-white">Peserta</span>
+              <span>&bull;</span>
+              <span id="header-nomor">AK98-2026</span>
+              <span class="hidden sm:inline">&bull;</span>
+              <span id="header-kelas" class="hidden sm:inline">Intensif SKD 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timer & Tombol Selesai -->
+        <div class="flex items-center gap-3 ml-auto sm:ml-0">
+          <div id="timer-box" class="bg-slate-900/80 border border-blue-400/30 px-3.5 py-1.5 rounded-xl flex items-center gap-2">
+            <svg class="w-4 h-4 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-blue-300 leading-none">Sisa Waktu</div>
+              <div id="timer-display" class="font-mono-timer text-lg sm:text-xl font-bold text-white leading-tight">100:00</div>
+            </div>
+          </div>
+
+          <button type="button" onclick="openConfirmModal()"
+            class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-bold text-xs sm:text-sm shadow transition cursor-pointer">
+            Selesai Ujian
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      
+      <!-- Kolom Kiri/Utama: Area Soal (8 Kolom di Desktop) -->
+      <section class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+        <!-- Sub-header Soal -->
+        <div class="bg-slate-50 border-b border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span id="q-number-badge" class="px-3 py-1 rounded-lg bg-[#0f294a] text-white font-bold text-sm">
+              Soal No. 1
+            </span>
+            <span id="q-category-badge" class="px-3 py-1 rounded-lg bg-blue-100 text-blue-800 font-semibold text-xs sm:text-sm">
+              TWK - Tes Wawasan Kebangsaan
+            </span>
+          </div>
+          <div id="q-status-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-200 text-slate-700">
+            Belum Dijawab
+          </div>
+        </div>
+
+        <!-- Isi Teks Soal & Visual SVG (jika ada) -->
+        <div class="p-5 sm:p-6 space-y-5">
+          <div id="q-text" class="text-slate-800 text-base sm:text-[17px] leading-relaxed whitespace-pre-line font-medium">
+            Memuat soal...
+          </div>
+
+          <!-- Container Gambar SVG Khusus Figural No 61-65 -->
+          <div id="q-visual-container" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col items-center justify-center">
+          </div>
+
+          <!-- Pilihan Jawaban A - E -->
+          <div id="q-options" class="space-y-3 pt-1">
+            <!-- Diisi dinamis oleh JS -->
+          </div>
+        </div>
+
+        <!-- Footer Tombol Aksi Soal -->
+        <div class="bg-slate-50 border-t border-slate-200 px-5 py-4 flex flex-wrap items-center justify-between gap-3 mt-auto">
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-prev" onclick="prevQuestion()"
+              class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm transition flex items-center gap-1.5 cursor-pointer disabled:opacity-40">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>Sebelumnya</span>
+            </button>
+
+            <button type="button" id="btn-doubt" onclick="toggleDoubt()"
+              class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold text-sm transition flex items-center gap-1.5 shadow-sm cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+              <span id="btn-doubt-text">Ragu-ragu</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="skipQuestion()"
+              class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-sm transition cursor-pointer">
+              Lewati
+            </button>
+            <button type="button" id="btn-next" onclick="saveAndNext()"
+              class="px-5 py-2.5 rounded-xl bg-[#1d4ed8] hover:bg-blue-800 text-white font-bold text-sm shadow transition flex items-center gap-1.5 cursor-pointer">
+              <span>Simpan &amp; Lanjutkan</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kolom Kanan: Panel Navigasi Nomor Soal (4 Kolom di Desktop) -->
+      <aside class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col gap-4 lg:sticky lg:top-20">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="font-bold text-slate-800 text-sm uppercase tracking-wider">Navigasi Nomor Soal</h2>
+            <span id="answered-counter" class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg">0 / 110 Dijawab</span>
+          </div>
+
+          <!-- Ringkasan Status -->
+          <div class="grid grid-cols-3 gap-2 text-center text-xs mb-3">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-2">
+              <div id="stat-answered" class="font-extrabold text-emerald-700 text-base">0</div>
+              <div class="text-emerald-800 font-medium">Dijawab</div>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-lg p-2">
+              <div id="stat-doubt" class="font-extrabold text-amber-600 text-base">0</div>
+              <div class="text-amber-800 font-medium">Ragu-ragu</div>
+            </div>
+            <div class="bg-rose-50 border border-rose-200 rounded-lg p-2">
+              <div id="stat-unanswered" class="font-extrabold text-rose-600 text-base">110</div>
+              <div class="text-rose-800 font-medium">Belum</div>
+            </div>
+          </div>
+
+          <!-- Filter Kategori -->
+          <div class="grid grid-cols-4 gap-1 bg-slate-100 p-1 rounded-xl text-xs font-semibold">
+            <button type="button" onclick="setFilter('ALL')" id="filter-ALL" class="filter-btn py-1.5 rounded-lg bg-[#0f294a] text-white transition cursor-pointer">Semua</button>
+            <button type="button" onclick="setFilter('TWK')" id="filter-TWK" class="filter-btn py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">TWK</button>
+            <button type="button" onclick="setFilter('TIU')" id="filter-TIU" class="filter-btn py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">TIU</button>
+            <button type="button" onclick="setFilter('TKP')" id="filter-TKP" class="filter-btn py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">TKP</button>
+          </div>
+        </div>
+
+        <!-- Grid Nomor 1 - 110 -->
+        <div id="nav-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-[340px] overflow-y-auto pr-1 nav-grid-scroll">
+          <!-- Diisi dinamis oleh JS -->
+        </div>
+
+        <!-- Legenda Warna -->
+        <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span> Dijawab</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-100 border border-rose-300 inline-block"></span> Belum</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded ring-2 ring-blue-600 bg-white inline-block"></span> Aktif</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- ==================== 3. MODAL KONFIRMASI SELESAI ==================== -->
+  <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center gap-3 text-rose-600">
+        <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <h3 class="text-lg font-extrabold text-slate-900">Akhiri Simulasi Ujian?</h3>
+      </div>
+
+      <p class="text-sm text-slate-600 leading-relaxed" id="modal-confirm-text">
+        Apakah Anda yakin ingin mengakhiri ujian dan melihat hasil penilaian sekarang?
+      </p>
+
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button type="button" onclick="closeConfirmModal()"
+          class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition cursor-pointer">
+          Kembali Mengerjakan
+        </button>
+        <button type="button" onclick="finishExam()"
+          class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow transition cursor-pointer">
+          Ya, Selesai &amp; Nilai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. HALAMAN HASIL & PEMBAHASAN ==================== -->
+  <div id="screen-result" class="hidden flex-1 flex flex-col">
+    <header class="bg-[#0f294a] text-white py-6 px-4 shadow-md">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-blue-300 font-bold">Laporan Hasil Evaluasi CAT</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold mt-0.5">SKD FINAL A &bull; KOMPLID ACADEMY</h1>
+          <p class="text-sm text-blue-200 mt-1" id="res-identity">Peserta: -</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="restartExam()"
+            class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition cursor-pointer">
+            Ulangi Simulasi
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 space-y-6">
+      <!-- Status Kelulusan Banner -->
+      <div id="res-status-banner" class="rounded-2xl p-6 border shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider opacity-80">Status Ambang Batas (Passing Grade)</div>
+          <h2 id="res-status-title" class="text-2xl sm:text-3xl font-extrabold mt-1">MEMENUHI AMBANG BATAS</h2>
+          <p id="res-status-desc" class="text-sm mt-1 opacity-90">Selamat! Seluruh subtes melampaui nilai ambang batas nasional.</p>
+        </div>
+        <div class="bg-white/90 backdrop-blur-xs px-6 py-4 rounded-xl text-center border border-black/5 shrink-0 self-stretch md:self-auto">
+          <div class="text-xs font-bold text-slate-500 uppercase">Total Skor SKD</div>
+          <div id="res-total-score" class="text-4xl font-extrabold text-[#0f294a]">0</div>
+          <div class="text-xs text-slate-500 mt-0.5">Maksimal: 550 Poin</div>
+        </div>
+      </div>
+
+      <!-- Kartu Rincian 3 Subtes -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- TWK -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-800">TWK (30 Soal)</span>
+            <span id="badge-pg-twk" class="px-2.5 py-0.5 rounded-full text-xs font-bold">LULUS PG</span>
+          </div>
+          <div class="flex items-baseline justify-between">
+            <div id="score-twk" class="text-3xl font-extrabold text-blue-700">0</div>
+            <div class="text-xs text-slate-500">Ambang Batas: <span class="font-bold text-slate-700">65</span> / 150</div>
+          </div>
+          <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+            <div id="bar-twk" class="bg-blue-600 h-full rounded-full" style="width: 0%"></div>
+          </div>
+          <div id="detail-twk" class="text-xs text-slate-500 flex justify-between pt-1">
+            <span>Benar: 0 | Salah: 0 | Kosong: 0</span>
+          </div>
+        </div>
+
+        <!-- TIU -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-800">TIU (35 Soal)</span>
+            <span id="badge-pg-tiu" class="px-2.5 py-0.5 rounded-full text-xs font-bold">LULUS PG</span>
+          </div>
+          <div class="flex items-baseline justify-between">
+            <div id="score-tiu" class="text-3xl font-extrabold text-indigo-700">0</div>
+            <div class="text-xs text-slate-500">Ambang Batas: <span class="font-bold text-slate-700">80</span> / 175</div>
+          </div>
+          <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+            <div id="bar-tiu" class="bg-indigo-600 h-full rounded-full" style="width: 0%"></div>
+          </div>
+          <div id="detail-tiu" class="text-xs text-slate-500 flex justify-between pt-1">
+            <span>Benar: 0 | Salah: 0 | Kosong: 0</span>
+          </div>
+        </div>
+
+        <!-- TKP -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-800">TKP (45 Soal)</span>
+            <span id="badge-pg-tkp" class="px-2.5 py-0.5 rounded-full text-xs font-bold">LULUS PG</span>
+          </div>
+          <div class="flex items-baseline justify-between">
+            <div id="score-tkp" class="text-3xl font-extrabold text-emerald-700">0</div>
+            <div class="text-xs text-slate-500">Ambang Batas: <span class="font-bold text-slate-700">166</span> / 225</div>
+          </div>
+          <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+            <div id="bar-tkp" class="bg-emerald-600 h-full rounded-full" style="width: 0%"></div>
+          </div>
+          <div id="detail-tkp" class="text-xs text-slate-500 flex justify-between pt-1">
+            <span>Skor Rata-rata: 0.0 / soal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian Review & Kunci Jawaban -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-slate-50">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">Pembahasan &amp; Kunci Jawaban (110 Soal)</h3>
+            <p class="text-xs text-slate-500">Periksa jawaban Anda dibandingkan dengan kunci jawaban dan bobot nilai TKP PKD TNI.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
+            <button type="button" onclick="renderReview('ALL')" id="rev-ALL" class="rev-filter px-3 py-1.5 rounded-lg bg-[#0f294a] text-white cursor-pointer">Semua (110)</button>
+            <button type="button" onclick="renderReview('TWK')" id="rev-TWK" class="rev-filter px-3 py-1.5 rounded-lg bg-slate-200 text-slate-700 cursor-pointer">TWK (1-30)</button>
+            <button type="button" onclick="renderReview('TIU')" id="rev-TIU" class="rev-filter px-3 py-1.5 rounded-lg bg-slate-200 text-slate-700 cursor-pointer">TIU (31-65)</button>
+            <button type="button" onclick="renderReview('TKP')" id="rev-TKP" class="rev-filter px-3 py-1.5 rounded-lg bg-slate-200 text-slate-700 cursor-pointer">TKP (66-110)</button>
+            <button type="button" onclick="renderReview('WRONG')" id="rev-WRONG" class="rev-filter px-3 py-1.5 rounded-lg bg-rose-100 text-rose-700 cursor-pointer">Salah / Kurang Maksimal</button>
+          </div>
+        </div>
+
+        <div id="review-list" class="divide-y divide-slate-200 max-h-[650px] overflow-y-auto p-5 space-y-6">
+          <!-- Diisi dinamis oleh JS -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== SCRIPT BANK SOAL & LOGIKA CAT ==================== -->
+  <script>
+    // SVG Ilustrasi Khusus Soal Figural Nomor 61 - 65
+    const FIGURAL_SVGS = {
+      61: `
+        <div class="text-xs font-semibold text-slate-500 mb-2">Ilustrasi Figural Soal No. 61 (Empat Belah Ketupat Berpanah)</div>
+        <svg viewBox="0 0 520 140" class="w-full max-w-xl h-auto">
+          <!-- Gambar A: Panah mengarah ke kanan atas (searah jarum jam di sisi atas kanan) -->
+          <g transform="translate(20,15)">
+            <polygon points="45,5 85,45 45,85 5,45" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+            <line x1="25" y1="25" x2="65" y2="65" stroke="#0f172a" stroke-width="2"/>
+            <polyline points="57,65 65,65 65,57" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <text x="45" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">A</text>
+          </g>
+          <!-- Gambar B -->
+          <g transform="translate(145,15)">
+            <polygon points="45,5 85,45 45,85 5,45" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+            <line x1="65" y1="25" x2="25" y2="65" stroke="#0f172a" stroke-width="2"/>
+            <polyline points="25,57 25,65 33,65" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <text x="45" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">B</text>
+          </g>
+          <!-- Gambar C -->
+          <g transform="translate(270,15)">
+            <polygon points="45,5 85,45 45,85 5,45" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+            <line x1="65" y1="65" x2="25" y2="25" stroke="#0f172a" stroke-width="2"/>
+            <polyline points="33,25 25,25 25,33" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <text x="45" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">C</text>
+          </g>
+          <!-- Gambar D (Pola pencerminan/arah berbeda) -->
+          <g transform="translate(395,15)">
+            <polygon points="45,5 85,45 45,85 5,45" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+            <line x1="25" y1="25" x2="65" y2="65" stroke="#0f172a" stroke-width="2"/>
+            <polyline points="33,25 25,25 25,33" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <text x="45" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">D</text>
+          </g>
+        </svg>
+      `,
+      62: `
+        <div class="text-xs font-semibold text-slate-500 mb-2">Ilustrasi Figural Soal No. 62 (Jumlah Simbol Petir: 3, 4, 5, 7, 9)</div>
+        <svg viewBox="0 0 560 130" class="w-full max-w-2xl h-auto">
+          <defs>
+            <polygon id="bolt" points="6,0 13,0 9,7 14,7 4,18 7,10 2,10" fill="#0f172a"/>
+          </defs>
+          <!-- Kotak A: 3 petir -->
+          <g transform="translate(10,10)">
+            <rect width="92" height="86" fill="#fff" stroke="#334155" stroke-width="2"/>
+            <use href="#bolt" x="38" y="10"/><use href="#bolt" x="38" y="34"/><use href="#bolt" x="38" y="58"/>
+            <text x="46" y="108" text-anchor="middle" font-size="14" font-weight="bold">A (3)</text>
+          </g>
+          <!-- Kotak B: 4 petir (Genap sendiri!) -->
+          <g transform="translate(120,10)">
+            <rect width="92" height="86" fill="#fff" stroke="#334155" stroke-width="2"/>
+            <use href="#bolt" x="16" y="14"/><use href="#bolt" x="60" y="14"/>
+            <use href="#bolt" x="16" y="54"/><use href="#bolt" x="60" y="54"/>
+            <text x="46" y="108" text-anchor="middle" font-size="14" font-weight="bold">B (4)</text>
+          </g>
+          <!-- Kotak C: 5 petir -->
+          <g transform="translate(230,10)">
+            <rect width="92" height="86" fill="#fff" stroke="#334155" stroke-width="2"/>
+            <use href="#bolt" x="16" y="12"/><use href="#bolt" x="60" y="12"/>
+            <use href="#bolt" x="38" y="34"/>
+            <use href="#bolt" x="16" y="56"/><use href="#bolt" x="60" y="56"/>
+            <text x="46" y="108" text-anchor="middle" font-size="14" font-weight="bold">C (5)</text>
+          </g>
+          <!-- Kotak D: 7 petir -->
+          <g transform="translate(340,10)">
+            <rect width="92" height="86" fill="#fff" stroke="#334155" stroke-width="2"/>
+            <use href="#bolt" x="16" y="10"/><use href="#bolt" x="60" y="10"/>
+            <use href="#bolt" x="16" y="34"/><use href="#bolt" x="38" y="34"/><use href="#bolt" x="60" y="34"/>
+            <use href="#bolt" x="16" y="58"/><use href="#bolt" x="60" y="58"/>
+            <text x="46" y="108" text-anchor="middle" font-size="14" font-weight="bold">D (7)</text>
+          </g>
+          <!-- Kotak E: 9 petir -->
+          <g transform="translate(450,10)">
+            <rect width="92" height="86" fill="#fff" stroke="#334155" stroke-width="2"/>
+            <use href="#bolt" x="16" y="10"/><use href="#bolt" x="38" y="10"/><use href="#bolt" x="60" y="10"/>
+            <use href="#bolt" x="16" y="34"/><use href="#bolt" x="38" y="34"/><use href="#bolt" x="60" y="34"/>
+            <use href="#bolt" x="16" y="58"/><use href="#bolt" x="38" y="58"/><use href="#bolt" x="60" y="58"/>
+            <text x="46" y="108" text-anchor="middle" font-size="14" font-weight="bold">E (9)</text>
+          </g>
+        </svg>
+      `,
+      63: `
+        <div class="text-xs font-semibold text-slate-500 mb-2">Ilustrasi Figural Soal No. 63 (Jaring-jaring Kubus &amp; 5 Pilihan Kubus)</div>
+        <svg viewBox="0 0 560 175" class="w-full max-w-2xl h-auto">
+          <!-- Jaring-jaring Kubus di Kiri -->
+          <g transform="translate(15,15)">
+            <text x="55" y="-2" text-anchor="middle" font-size="11" font-weight="bold" fill="#475569">Jaring-jaring</text>
+            <!-- Kolom tengah 4 kotak vertikal -->
+            <rect x="35" y="10" width="32" height="32" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <circle cx="51" cy="26" r="7" fill="#0f172a"/>
+            
+            <rect x="35" y="42" width="32" height="32" fill="#94a3b8" stroke="#0f172a" stroke-width="1.8"/>
+            
+            <rect x="35" y="74" width="32" height="32" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="35,74 67,74 67,106" fill="#0f172a"/>
+
+            <rect x="35" y="106" width="32" height="32" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="35" y1="122" x2="67" y2="122" stroke="#0f172a" stroke-width="2"/>
+
+            <!-- Sayap Kiri & Kanan -->
+            <rect x="3" y="42" width="32" height="32" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <circle cx="19" cy="58" r="6" fill="none" stroke="#0f172a" stroke-width="2"/>
+
+            <rect x="67" y="74" width="32" height="32" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <rect x="75" y="82" width="16" height="16" fill="#0f172a"/>
+          </g>
+
+          <!-- 5 Opsi Kubus A-E -->
+          <g transform="translate(145,35)">
+            <!-- A -->
+            <g transform="translate(0,0)">
+              <polygon points="30,10 58,24 30,38 2,24" fill="#94a3b8" stroke="#0f172a" stroke-width="1.8"/>
+              <polygon points="2,24 30,38 30,72 2,58" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+              <circle cx="16" cy="48" r="5" fill="#0f172a"/>
+              <polygon points="30,38 58,24 58,58 30,72" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+              <polygon points="30,38 58,24 58,58" fill="#0f172a"/>
+              <text x="30" y="95" text-anchor="middle" font-size="13" font-weight="bold">A</text>
+            </g>
+            <!-- B -->
+            <g transform="translate(80,0)">
+              <polygon points="30,10 58,24 30,38 2,24" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+              <circle cx="30" cy="24" r="5" fill="#0f172a"/>
+              <polygon points="2,24 30,38 30,72 2,58" fill="#94a3b8" stroke="#0f172a" stroke-width="1.8"/>
+              <polygon points="30,38 58,24 58,58 30,72" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+              <rect x="38" y="40" width="11" height="11" fill="#0f172a"/>
+              <text x="30" y="95" text-anchor="middle" font-size="13" font-weight="bold">B</text>
+            </g>
+            <!-- C -->
+            <g transform="translate(160,0)">
+              <polygon points="30,10 58,24 30,38 2,24" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+              <circle cx="30" cy="24" r="5" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+              <polygon points="2,24 30,38 30,72 2,58" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+              <polygon points="30,38 58,24 58,58 30,72" fill="#94a3b8" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="30" y="95" text-anchor="middle" font-size="13" font-weight="bold">C</text>
+            </g>
+            <!-- D -->
+            <g transform="translate(240,0)">
+              <polygon points="30,10 58,24 30,38 2,24" fill="#94a3b8" stroke="#0f172a" stroke-width="1.8"/>
+              <polygon points="2,24 30,38 30,72 2,58" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+              <circle cx="16" cy="48" r="5" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+              <polygon points="30,38 58,24 58,58 30,72" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+              <line x1="30" y1="55" x2="58" y2="41" stroke="#0f172a" stroke-width="2"/>
+              <text x="30" y="95" text-anchor="middle" font-size="13" font-weight="bold">D</text>
+            </g>
+            <!-- E -->
+            <g transform="translate(320,0)">
+              <polygon points="30,10 58,24 30,38 2,24" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+              <polygon points="2,24 30,38 30,72 2,58" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+              <polygon points="30,38 58,24 58,58 30,72" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+              <circle cx="44" cy="48" r="5" fill="#0f172a"/>
+              <text x="30" y="95" text-anchor="middle" font-size="13" font-weight="bold">E</text>
+            </g>
+          </g>
+        </svg>
+      `,
+      64: `
+        <div class="text-xs font-semibold text-slate-500 mb-2">Ilustrasi Figural Soal No. 64 (Rotasi / Pencerminan Objek Panah Ganda)</div>
+        <svg viewBox="0 0 560 130" class="w-full max-w-2xl h-auto">
+          <!-- Soal Utama -->
+          <g transform="translate(15,15)">
+            <rect width="84" height="84" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+            <path d="M22,62 L62,22 M42,22 L62,22 L62,42 M22,42 L42,62" fill="none" stroke="#1d4ed8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="26" cy="26" r="5" fill="#1d4ed8"/>
+            <text x="42" y="104" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d4ed8">SOAL</text>
+          </g>
+          <!-- A -->
+          <g transform="translate(125,15)">
+            <rect width="74" height="84" fill="#fff" stroke="#475569" stroke-width="1.8"/>
+            <path d="M20,22 L54,62 M34,62 L54,62 L54,42 M36,22 L20,42" fill="none" stroke="#0f172a" stroke-width="3"/>
+            <circle cx="52" cy="24" r="4.5" fill="#0f172a"/>
+            <text x="37" y="104" text-anchor="middle" font-size="13" font-weight="bold">A</text>
+          </g>
+          <!-- B -->
+          <g transform="translate(212,15)">
+            <rect width="74" height="84" fill="#fff" stroke="#475569" stroke-width="1.8"/>
+            <path d="M54,22 L20,62 M20,42 L20,62 L40,62 M54,42 L36,22" fill="none" stroke="#0f172a" stroke-width="3"/>
+            <circle cx="22" cy="24" r="4.5" fill="#0f172a"/>
+            <text x="37" y="104" text-anchor="middle" font-size="13" font-weight="bold">B</text>
+          </g>
+          <!-- C (Rotasi 90 derajat searah jarum jam yang identik) -->
+          <g transform="translate(299,15)">
+            <rect width="74" height="84" fill="#fff" stroke="#475569" stroke-width="1.8"/>
+            <path d="M20,22 L54,62 M54,42 L54,62 L34,62 M20,42 L38,62" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="52" cy="24" r="4.5" fill="#0f172a"/>
+            <text x="37" y="104" text-anchor="middle" font-size="13" font-weight="bold">C</text>
+          </g>
+          <!-- D -->
+          <g transform="translate(386,15)">
+            <rect width="74" height="84" fill="#fff" stroke="#475569" stroke-width="1.8"/>
+            <line x1="20" y1="22" x2="54" y2="62" stroke="#0f172a" stroke-width="3"/>
+            <circle cx="22" cy="60" r="4.5" fill="#0f172a"/>
+            <text x="37" y="104" text-anchor="middle" font-size="13" font-weight="bold">D</text>
+          </g>
+          <!-- E -->
+          <g transform="translate(473,15)">
+            <rect width="74" height="84" fill="#fff" stroke="#475569" stroke-width="1.8"/>
+            <line x1="54" y1="22" x2="20" y2="62" stroke="#0f172a" stroke-width="3"/>
+            <circle cx="52" cy="60" r="4.5" fill="#0f172a"/>
+            <text x="37" y="104" text-anchor="middle" font-size="13" font-weight="bold">E</text>
+          </g>
+        </svg>
+      `,
+      65: `
+        <div class="text-xs font-semibold text-slate-500 mb-2">Ilustrasi Figural Soal No. 65 (Dua Lingkaran Bersinggungan &amp; Simbol Bintang)</div>
+        <svg viewBox="0 0 560 125" class="w-full max-w-2xl h-auto">
+          <!-- A: Lingkaran kiri berisi bintang hitam, kanan bintang putih -->
+          <g transform="translate(10,15)">
+            <circle cx="30" cy="40" r="22" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="66" cy="40" r="22" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <text x="30" y="45" text-anchor="middle" font-size="16" fill="#0f172a">&#9733;</text>
+            <text x="66" y="45" text-anchor="middle" font-size="16" fill="#0f172a">&#9734;</text>
+            <text x="48" y="88" text-anchor="middle" font-size="13" font-weight="bold">A</text>
+          </g>
+          <!-- B: Rotasi 90 derajat (atas hitam, bawah putih) -->
+          <g transform="translate(120,15)">
+            <circle cx="48" cy="22" r="20" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="48" cy="56" r="20" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <text x="48" y="27" text-anchor="middle" font-size="15" fill="#0f172a">&#9733;</text>
+            <text x="48" y="61" text-anchor="middle" font-size="15" fill="#0f172a">&#9734;</text>
+            <text x="48" y="92" text-anchor="middle" font-size="13" font-weight="bold">B</text>
+          </g>
+          <!-- C: Kedua bintang hitam (Berbeda!) -->
+          <g transform="translate(230,15)">
+            <circle cx="30" cy="40" r="22" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="66" cy="40" r="22" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <text x="30" y="45" text-anchor="middle" font-size="16" fill="#0f172a">&#9733;</text>
+            <text x="66" y="45" text-anchor="middle" font-size="16" fill="#0f172a">&#9733;</text>
+            <text x="48" y="88" text-anchor="middle" font-size="13" font-weight="bold">C</text>
+          </g>
+          <!-- D: Kiri putih, kanan hitam (hasil rotasi 180 derajat dari A) -->
+          <g transform="translate(340,15)">
+            <circle cx="30" cy="40" r="22" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="66" cy="40" r="22" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <text x="30" y="45" text-anchor="middle" font-size="16" fill="#0f172a">&#9734;</text>
+            <text x="66" y="45" text-anchor="middle" font-size="16" fill="#0f172a">&#9733;</text>
+            <text x="48" y="88" text-anchor="middle" font-size="13" font-weight="bold">D</text>
+          </g>
+          <!-- E: Atas putih, bawah hitam (rotasi 270 derajat dari A) -->
+          <g transform="translate(450,15)">
+            <circle cx="48" cy="22" r="20" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="48" cy="56" r="20" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <text x="48" y="27" text-anchor="middle" font-size="15" fill="#0f172a">&#9734;</text>
+            <text x="48" y="61" text-anchor="middle" font-size="15" fill="#0f172a">&#9733;</text>
+            <text x="48" y="92" text-anchor="middle" font-size="13" font-weight="bold">E</text>
+          </g>
+        </svg>
+      `
+    };
+
+    // ==================== BANK SOAL LENGKAP 110 SOAL ====================
+    // Format TWK & TIU: { id, cat, text, options: {A,B,C,D,E}, answer, explanation }
+    // Format TKP: { id, cat: 'TKP', text, options: {A,B,C,D,E}, weights: {A,B,C,D,E}, explanation }
+    const QUESTIONS = [
+      // ==================== BAGIAN A: TWK (1 - 30) ====================
+      {
+        id: 1, cat: 'TWK',
+        text: 'Transformasi makna "Bhinneka Tunggal Ika" dari konteks keagamaan spesifik menjadi prinsip kebangsaan yang luas mencerminkan kemampuan adaptasi nilai-nilai luhur dalam menghadapi perubahan zaman. Fenomena perluasan makna "Bhinneka Tunggal Ika" ini menunjukkan pentingnya ...',
+        options: {
+          A: 'Meninggalkan nilai-nilai tradisional demi modernisasi',
+          B: 'Menafsirkan kembali warisan budaya secara kaku dan harfiah',
+          C: 'Mengabaikan konteks historis demi relevansi kontemporer',
+          D: 'Mempertahankan esensi nilai sambil mengadaptasinya dengan konteks kekinian',
+          E: 'Mengganti semboyan lama dengan ungkapan baru yang lebih modern'
+        },
+        answer: 'D',
+        explanation: 'Nilai luhur bangsa bersifat dinamis dalam penerapannya namun tetap kokoh memegang esensi persatuan dalam keberagaman.'
+      },
+      {
+        id: 2, cat: 'TWK',
+        text: 'Sebuah perusahaan multinasional memiliki karyawan dari berbagai negara dengan budaya kerja yang berbeda. Perusahaan ini berusaha membangun identitas korporat yang kuat sambil menghargai keberagaman budaya karyawannya. Berdasarkan narasi tersebut, pendekatan apa yang paling efektif untuk membangun identitas perusahaan yang inklusif?',
+        options: {
+          A: 'Menetapkan satu budaya kerja dominan yang harus diikuti oleh semua karyawan',
+          B: 'Membiarkan setiap kelompok nasional beroperasi secara terpisah tanpa integrasi',
+          C: 'Menciptakan budaya perusahaan yang mengintegrasikan nilai-nilai universal dan menghargai kontribusi unik dari setiap budaya',
+          D: 'Menghapuskan semua referensi budaya untuk menciptakan lingkungan kerja yang sepenuhnya netral',
+          E: 'Merotasi karyawan secara konstan antar negara untuk menghilangkan identitas budaya mereka'
+        },
+        answer: 'C',
+        explanation: 'Inklusivitas terwujud ketika nilai bersama diintegrasikan tanpa menghapus keunikan budaya masing-masing individu.'
+      },
+      {
+        id: 3, cat: 'TWK',
+        text: 'Di Indonesia, Pancasila sebagai dasar negara menjamin kebebasan beragama. Jika sebuah kelompok minoritas agama ingin mendirikan tempat ibadah di sebuah daerah yang mayoritas penduduknya beragama lain, apa yang harus mereka lakukan sesuai dengan prinsip-prinsip Pancasila?',
+        options: {
+          A: 'Mengajukan permohonan kepada pemerintah daerah tanpa perlu meminta persetujuan dari penduduk setempat.',
+          B: 'Tidak mendirikan tempat ibadah karena bisa menimbulkan konflik.',
+          C: 'Mendirikan tempat ibadah secara rahasia untuk menghindari penolakan.',
+          D: 'Melakukan dialog dengan masyarakat setempat untuk mencari pemahaman bersama.',
+          E: 'Memaksakan kehendak karena memiliki hak yang sama seperti agama mayoritas.'
+        },
+        answer: 'D',
+        explanation: 'Musyawarah dan dialog sosial mencerminkan Sila ke-1, ke-3, dan ke-4 untuk menjaga kerukunan umat beragama.'
+      },
+      {
+        id: 4, cat: 'TWK',
+        text: 'Dalam sebuah rapat desa, terjadi perdebatan mengenai penggunaan dana desa. Seorang warga menyarankan agar dana tersebut digunakan untuk membangun fasilitas umum, sementara yang lain ingin dana itu digunakan untuk beasiswa pendidikan anak-anak tidak mampu. Berdasarkan Sila keempat Pancasila, apa yang sebaiknya dilakukan?',
+        options: {
+          A: 'Menggunakan dana desa untuk fasilitas umum karena lebih banyak warga yang akan diuntungkan.',
+          B: 'Menggunakan dana desa untuk beasiswa karena pendidikan adalah investasi jangka panjang.',
+          C: 'Membagi dana desa menjadi dua bagian untuk kedua keperluan tersebut.',
+          D: 'Melakukan musyawarah lebih lanjut untuk mencapai mufakat yang adil dan bijaksana.',
+          E: 'Memutuskan berdasarkan suara terbanyak tanpa musyawarah lebih lanjut.'
+        },
+        answer: 'D',
+        explanation: 'Sila ke-4 menekankan permusyawaratan untuk mencapai mufakat secara adil dan bijaksana.'
+      },
+      {
+        id: 5, cat: 'TWK',
+        text: 'Pasal II Aturan Peralihan menyebutkan bahwa lembaga negara yang ada tetap berfungsi hingga ada pengganti baru. Jika sebuah lembaga negara dianggap tidak efektif lagi, apa yang seharusnya dilakukan?',
+        options: {
+          A: 'Membubarkan lembaga tersebut tanpa pengganti',
+          B: 'Menjaga lembaga tersebut hingga lembaga baru dibentuk',
+          C: 'Mengganti seluruh staf lembaga tersebut',
+          D: 'Mengurangi anggaran lembaga tersebut secara drastis',
+          E: 'Menyerahkan fungsi lembaga tersebut ke pemerintah daerah'
+        },
+        answer: 'B',
+        explanation: 'Sesuai Aturan Peralihan UUD 1945, demi menghindari kekosongan hukum dan fungsi pemerintahan, lembaga lama tetap berjalan hingga terbentuk penggantinya.'
+      },
+      {
+        id: 6, cat: 'TWK',
+        text: 'Dalam konteks Pasal 6A ayat (1) UUD 1945, apabila terjadi kebuntuan politik karena tidak ada pasangan calon yang memenuhi ambang batas kemenangan, apa langkah konstitusional selanjutnya yang harus diambil?',
+        options: {
+          A: 'Pemilihan ulang dengan pasangan calon yang sama',
+          B: 'Pemilihan ulang dengan tambahan pasangan calon baru',
+          C: 'Pembentukan pemerintahan sementara',
+          D: 'Penunjukan presiden dan wakil presiden oleh DPR',
+          E: 'Putaran kedua pemilihan dengan dua pasangan calon teratas'
+        },
+        answer: 'E',
+        explanation: 'Pasal 6A ayat (4) UUD 1945 mengatur bahwa jika tidak ada pasangan calon terpilih, dua pasangan calon yang memperoleh suara terbanyak pertama dan kedua dipilih kembali oleh rakyat secara langsung.'
+      },
+      {
+        id: 7, cat: 'TWK',
+        text: 'Negara Kesatuan Republik Indonesia (NKRI) didirikan dengan landasan ideal Pancasila dan UUD 1945. Pancasila sebagai dasar negara menjadi pedoman bagi penyelenggaraan negara dalam mewujudkan cita-cita nasional. UUD 1945 sebagai konstitusi negara merupakan hukum dasar yang mengatur penyelenggaraan negara dan hubungan antar lembaga negara. Bagaimana peran Pancasila dan UUD 1945 dalam menjaga stabilitas politik dan keamanan di Indonesia?',
+        options: {
+          A: 'Pancasila dan UUD 1945 memberikan legitimasi bagi pemerintah untuk menjalankan kekuasaan.',
+          B: 'Pancasila dan UUD 1945 menjamin hak asasi manusia dan kebebasan bagi seluruh rakyat Indonesia.',
+          C: 'Pancasila dan UUD 1945 menjadi pedoman bagi penyelesaian konflik dan perselisihan antar kelompok masyarakat.',
+          D: 'Pancasila dan UUD 1945 memperkuat rasa cinta tanah air dan nasionalisme di kalangan masyarakat.',
+          E: 'Pancasila dan UUD 1945 menciptakan sistem pemerintahan yang demokratis dan akuntabel.'
+        },
+        answer: 'C',
+        explanation: 'Dalam menjaga stabilitas politik dan keamanan nasional, Pancasila dan UUD 1945 menjadi rujukan utama dalam meredam dan menyelesaikan konflik sosial-politik.'
+      },
+      {
+        id: 8, cat: 'TWK',
+        text: 'Pak Andika, seorang pegawai negeri sipil, selalu menyelesaikan tugasnya dengan tepat waktu dan penuh tanggung jawab. Ia dikenal sebagai pribadi yang disiplin dan berintegritas tinggi. Suatu hari, Pak Andika mengetahui bahwa salah satu rekan kerjanya melakukan tindakan korupsi. Dihadapkan dengan situasi tersebut, tindakan yang paling tepat bagi Pak Andika adalah ...',
+        options: {
+          A: 'Melaporkan tindakan korupsi tersebut kepada atasannya dengan bukti yang lengkap.',
+          B: 'Mencoba menyelesaikan masalah tersebut secara internal dengan rekan kerjanya.',
+          C: 'Mendiamkan tindakan korupsi tersebut dan tidak ikut campur.',
+          D: 'Melakukan tindakan korupsi bersama dengan rekan kerjanya agar tidak dicurigai.',
+          E: 'Mengumpulkan bukti-bukti korupsi tersebut dan menyebarkannya kepada media massa.'
+        },
+        answer: 'A',
+        explanation: 'Integritas aparatur negara diwujudkan dengan melaporkan pelanggaran hukum secara prosedural disertai bukti valid kepada atasan/pihak berwenang.'
+      },
+      {
+        id: 9, cat: 'TWK',
+        text: 'Soetomo, yang dikenal sebagai pendiri Budi Utomo, merupakan salah satu tokoh penting dalam pergerakan nasional Indonesia. Kegigihan dan integritasnya dalam memperjuangkan kemerdekaan Indonesia patut menjadi teladan bagi generasi muda. Salah satu contoh integritas Soetomo yang paling terkenal adalah saat ia menolak jabatan menteri dalam kabinet Hindia Belanda. Ia memilih untuk tetap fokus pada perjuangan kemerdekaan Indonesia, meskipun tawaran tersebut sangat menggiurkan. Sikap Soetomo yang menolak jabatan menteri dalam kabinet Hindia Belanda menunjukkan bentuk integritasnya dalam...',
+        options: {
+          A: 'Mempertahankan prinsip dan keyakinannya.',
+          B: 'Meningkatkan pengaruh dan kekuasaannya.',
+          C: 'Memperoleh keuntungan ekonomi dan materi.',
+          D: 'Menghindari risiko dan bahaya.',
+          E: 'Mencari popularitas dan pengakuan.'
+        },
+        answer: 'A',
+        explanation: 'Integritas sejati tampak pada konsistensi mempertahankan prinsip perjuangan kemerdekaan di atas kepentingan jabatan maupun materi pribadi.'
+      },
+      {
+        id: 10, cat: 'TWK',
+        text: 'Dimas, seorang siswa SMA yang dikenal disiplin dan bertanggung jawab. Setiap hari, Dimas selalu bangun pagi untuk belajar dan mengerjakan tugas sekolahnya. Suatu hari, Dimas mendapat kesempatan untuk mengikuti lomba olimpiade sains tingkat nasional. Dimas pun semakin disiplin dalam belajar dan tidak pernah menunda-nunda pekerjaannya. Sikap disiplin yang ditunjukkan oleh Dimas dalam mempersiapkan diri mengikuti lomba olimpiade sains menunjukkan komitmennya terhadap...',
+        options: {
+          A: 'Meningkatkan popularitasnya di sekolah.',
+          B: 'Mendapatkan hadiah dan penghargaan dari lomba tersebut.',
+          C: 'Memenuhi ekspektasi orang tua dan gurunya.',
+          D: 'Mewujudkan cita-citanya untuk menjadi ilmuwan.',
+          E: 'Meningkatkan kualitas pendidikan di Indonesia.'
+        },
+        answer: 'D',
+        explanation: 'Disiplin diri yang konsisten adalah wujud komitmen internal seseorang untuk meraih tujuan dan cita-citanya.'
+      },
+      {
+        id: 11, cat: 'TWK',
+        text: 'Sebagai seorang Pegawai Negeri Sipil (PNS), Anda dihadapkan pada situasi di mana atasan Anda meminta Anda untuk melakukan tugas yang tidak sesuai dengan prosedur dan berpotensi melanggar kode etik. Di satu sisi, Anda ingin patuh kepada atasan Anda, tetapi di sisi lain, Anda memiliki komitmen pribadi untuk menjunjung tinggi integritas. Bagaimana Anda menyikapi situasi ini?',
+        options: {
+          A: 'Melakukan tugas yang diperintahkan atasan dengan penuh keraguan dan melaporkan pelanggaran kepada atasan yang lebih tinggi setelahnya.',
+          B: 'Menjelaskan dengan sopan kepada atasan tentang keberatan Anda terhadap tugas tersebut dan menawarkan solusi alternatif yang sesuai dengan prosedur.',
+          C: 'Menolak untuk melakukan tugas tersebut dan menjelaskan kepada atasan bahwa Anda tidak dapat mengkompromikan integritas Anda.',
+          D: 'Meminta klarifikasi kepada atasan tentang tujuan tugas tersebut dan mencari cara untuk menyelesaikannya dengan cara yang etis dan sesuai prosedur.',
+          E: 'Berpura-pura menyelesaikan tugas tersebut dengan cara yang tidak sesuai prosedur dan melaporkan pelanggaran kepada pihak berwenang secara anonim.'
+        },
+        answer: 'B',
+        explanation: 'Menolak pelanggaran prosedur secara santun sambil menawarkan solusi alternatif yang sah mencerminkan integritas sekaligus etika birokrasi.'
+      },
+      {
+        id: 12, cat: 'TWK',
+        text: 'Anda bekerja di sebuah instansi pemerintah yang memiliki reputasi buruk terkait dengan korupsi. Anda merasa bahwa integritas Anda terancam oleh budaya kerja yang tidak sehat di instansi tersebut. Bagaimana Anda menunjukkan nilai integritas dalam situasi ini?',
+        options: {
+          A: 'Terus bekerja dengan baik dan berusaha untuk menjadi contoh bagi rekan kerja Anda dalam menjaga integritas.',
+          B: 'Melaporkan budaya korupsi di instansi Anda kepada pihak berwenang yang berwenang.',
+          C: 'Mencari pekerjaan di instansi lain yang memiliki reputasi yang lebih baik.',
+          D: 'Berusaha untuk mengubah budaya kerja di instansi Anda dengan menjadi pemimpin yang berintegritas.',
+          E: 'Tetap diam dan tidak melakukan apa pun untuk melawan budaya korupsi di instansi Anda.'
+        },
+        answer: 'A',
+        explanation: 'Selama belum ada bukti spesifik pelanggaran pidana tertentu, menjaga integritas pribadi dan menjadi teladan positif di lingkungan kerja adalah langkah konkret yang konsisten.'
+      },
+      {
+        id: 13, cat: 'TWK',
+        text: 'Anda dihadapkan pada situasi di mana Anda harus membuat keputusan yang sulit yang dapat berdampak negatif pada orang lain. Bagaimana Anda menunjukkan nilai integritas dalam situasi ini?',
+        options: {
+          A: 'Mempertimbangkan semua konsekuensi dari keputusan Anda dan memilih opsi yang menurut Anda paling adil dan bermoral.',
+          B: 'Berkonsultasi dengan orang lain untuk mendapatkan masukan dan saran sebelum membuat keputusan.',
+          C: 'Menjelaskan alasan di balik keputusan Anda kepada orang-orang yang terkena dampak dan berusaha untuk mendapatkan persetujuan mereka.',
+          D: 'Bertanggung jawab atas konsekuensi dari keputusan Anda dan mengambil langkah-langkah untuk memperbaiki situasi jika diperlukan.',
+          E: 'Memilih opsi yang paling menguntungkan bagi Anda, bahkan jika itu berarti merugikan orang lain.'
+        },
+        answer: 'A',
+        explanation: 'Integritas dalam pengambilan keputusan ditandai dengan keberanian memilih opsi yang paling adil dan bermoral meskipun sulit.'
+      },
+      {
+        id: 14, cat: 'TWK',
+        text: 'Globalisasi memberikan peluang dan tantangan bagi identitas nasional Indonesia. Bagaimana seharusnya bangsa Indonesia memanfaatkan peluang tersebut dan menghadapi tantangannya agar identitas nasional tetap kokoh?',
+        options: {
+          A: 'Menutup diri dari pengaruh globalisasi agar budaya lokal tidak terpengaruh.',
+          B: 'Menerima sepenuhnya segala bentuk pengaruh globalisasi tanpa melakukan filterisasi.',
+          C: 'Memanfaatkan globalisasi untuk memperkenalkan budaya Indonesia ke dunia internasional.',
+          D: 'Mengabaikan tantangan yang ditimbulkan oleh globalisasi karena dianggap tidak signifikan.',
+          E: 'Menyeragamkan budaya Indonesia dengan budaya global agar dapat diterima oleh masyarakat internasional.'
+        },
+        answer: 'C',
+        explanation: 'Sikap proaktif dalam globalisasi adalah menjadikan arus informasi global sebagai sarana diplomasi budaya untuk memperkenalkan identitas Indonesia.'
+      },
+      {
+        id: 15, cat: 'TWK',
+        text: 'Pariwisata merupakan salah satu sektor penting dalam perekonomian Indonesia. Namun, pengembangan pariwisata seringkali berdampak pada perubahan lingkungan dan budaya lokal. Bagaimana seharusnya Indonesia mengembangkan pariwisata yang berkelanjutan dan tetap menjaga keaslian budaya?',
+        options: {
+          A: 'Membatasi jumlah wisatawan asing untuk mengurangi dampak negatif terhadap lingkungan dan budaya.',
+          B: 'Mengembangkan pariwisata massal dengan membangun infrastruktur modern di seluruh destinasi wisata.',
+          C: 'Melibatkan masyarakat lokal dalam pengelolaan pariwisata dan mempromosikan kearifan lokal.',
+          D: 'Menciptakan atraksi wisata buatan yang menarik bagi wisatawan tanpa memperhatikan dampaknya terhadap lingkungan.',
+          E: 'Memprioritaskan pembangunan infrastruktur pariwisata daripada pelestarian lingkungan dan budaya lokal.'
+        },
+        answer: 'C',
+        explanation: 'Pariwisata berkelanjutan berbasis pemberdayaan masyarakat lokal menjaga kelestarian budaya sekaligus meningkatkan kesejahteraan warga setempat.'
+      },
+      {
+        id: 16, cat: 'TWK',
+        text: 'Nasionalisme yang tidak diimbangi dengan kesadaran kritis dapat membuat masyarakat mudah terprovokasi oleh isu-isu yang berkaitan dengan identitas nasional. Hal ini dapat memicu konflik horizontal dan mengancam persatuan bangsa. Bagaimana seharusnya masyarakat menyikapi isu-isu sensitif yang berkaitan dengan identitas nasional?',
+        options: {
+          A: 'Menghindari diskusi tentang isu-isu sensitif untuk mencegah terjadinya konflik.',
+          B: 'Mengikuti opini mayoritas untuk menjaga persatuan dan kesatuan bangsa.',
+          C: 'Mengedepankan dialog dan toleransi dalam mencari solusi bersama.',
+          D: 'Membela identitas nasional dengan segala cara, bahkan jika itu berarti menggunakan kekerasan.',
+          E: 'Menyerahkan sepenuhnya penyelesaian masalah kepada pemerintah.'
+        },
+        answer: 'C',
+        explanation: 'Dialog terbuka dan sikap toleran mencegah polarisasi serta merawat persatuan di tengah keberagaman.'
+      },
+      {
+        id: 17, cat: 'TWK',
+        text: 'Lagu "Satu Nusa Satu Bangsa" diciptakan oleh Liberty Manik, seorang penyiar radio RRI Yogyakarta, dan pertama kali diperdengarkan pada tahun 1947. Lagu ini sering diputar saat mengenang peristiwa Sumpah Pemuda. Mengingat konteks historis ini, manakah dari pernyataan berikut yang paling tepat menggambarkan makna mendalam lagu ini bagi bangsa Indonesia?',
+        options: {
+          A: 'Lagu ini merupakan propaganda politik untuk menyatukan berbagai golongan di bawah satu ideologi tertentu.',
+          B: 'Lagu ini merupakan seruan untuk mempertahankan bahasa daerah sebagai identitas budaya masing-masing.',
+          C: 'Lagu ini merupakan bentuk apresiasi terhadap keberagaman suku bangsa di Indonesia tanpa perlu persatuan.',
+          D: 'Lagu ini merupakan ekspresi semangat persatuan dan nasionalisme, mengingat Indonesia baru saja merdeka.',
+          E: 'Lagu ini merupakan himne resmi negara yang wajib dinyanyikan dalam setiap upacara kenegaraan.'
+        },
+        answer: 'D',
+        explanation: 'Diciptakan pada masa revolusi fisik (1947), lagu ini mengobarkan semangat persatuan dan nasionalisme untuk mempertahankan kemerdekaan.'
+      },
+      {
+        id: 18, cat: 'TWK',
+        text: 'Generasi muda memiliki peran penting dalam menjaga keaslian budaya dan identitas nasional. Namun, banyak generasi muda yang lebih tertarik pada budaya populer global. Bagaimana seharusnya generasi muda bersikap untuk tetap menjaga eksistensi budaya dan identitas nasional?',
+        options: {
+          A: 'Mengikuti tren budaya populer global tanpa memperhatikan nilai-nilai budaya lokal.',
+          B: 'Menolak segala bentuk budaya asing dan hanya mempelajari budaya tradisional.',
+          C: 'Mencari keseimbangan antara mempelajari budaya global dan melestarikan budaya lokal.',
+          D: 'Menganggap budaya lokal sebagai sesuatu yang kuno dan tidak relevan dengan kehidupan modern.',
+          E: 'Mengembangkan budaya baru yang merupakan perpaduan antara budaya lokal dan budaya global.'
+        },
+        answer: 'C',
+        explanation: 'Generasi muda perlu bersikap adaptif terhadap perkembangan global namun tetap berakar kuat pada pelestarian budaya lokal.'
+      },
+      {
+        id: 19, cat: 'TWK',
+        text: 'Sarekat Islam (SI) mengalami perpecahan internal pada tahun 1923 yang disebabkan oleh perbedaan pandangan antara kelompok "radikal" dan "moderat". Kelompok radikal menginginkan SI menjadi partai politik yang revolusioner, sementara kelompok moderat ingin mempertahankan fokus pada kegiatan sosial ekonomi. Perpecahan ini berdampak pada ...',
+        options: {
+          A: 'Melemahnya pengaruh SI dalam pergerakan nasional.',
+          B: 'Munculnya organisasi-organisasi Islam baru yang lebih radikal.',
+          C: 'Meningkatnya kerjasama antara SI dengan pemerintah kolonial.',
+          D: 'Berhentinya penerbitan surat kabar Oetoesan Hindia.',
+          E: 'Terjadinya konflik terbuka antara kelompok radikal dan moderat.'
+        },
+        answer: 'A',
+        explanation: 'Perpecahan SI menjadi SI Putih dan SI Merah memecah basis massa sehingga melemahkan daya tekan dan pengaruh SI dalam pergerakan nasional.'
+      },
+      {
+        id: 20, cat: 'TWK',
+        text: 'Indonesia memiliki peran strategis dalam menjaga perdamaian dan stabilitas kawasan. Namun, masih terdapat tantangan dalam menghadapi isu-isu keamanan regional seperti terorisme dan konflik perbatasan. Bagaimana Indonesia dapat meningkatkan pengaruhnya dalam menjaga perdamaian kawasan?',
+        options: {
+          A: 'Meningkatkan kerja sama militer dengan negara-negara tetangga untuk menghadapi ancaman keamanan bersama.',
+          B: 'Memperkuat peran diplomasi Indonesia dalam menyelesaikan konflik regional melalui dialog dan negosiasi.',
+          C: 'Meningkatkan partisipasi Indonesia dalam misi perdamaian PBB untuk menunjukkan komitmen terhadap perdamaian dunia.',
+          D: 'Mengembangkan kemampuan intelijen dan keamanan nasional untuk mendeteksi dan mencegah ancaman terorisme.',
+          E: 'Menggalang solidaritas negara-negara berkembang untuk memperjuangkan kepentingan bersama dalam forum internasional.'
+        },
+        answer: 'B',
+        explanation: 'Sesuai politik luar negeri bebas aktif dan sentralitas ASEAN, diplomasi damai melalui dialog dan negosiasi adalah instrumen utama Indonesia di kawasan.'
+      },
+      {
+        id: 21, cat: 'TWK',
+        text: 'Dalam menghadapi persaingan global, Indonesia perlu meningkatkan daya saing produk dalam negeri. Bagaimana cara yang tepat untuk mencapai tujuan tersebut tanpa mengorbankan kepentingan nasional?',
+        options: {
+          A: 'Membuka pasar domestik seluas-luasnya bagi produk impor.',
+          B: 'Memberikan subsidi besar-besaran kepada industri dalam negeri.',
+          C: 'Melindungi industri dalam negeri dengan tarif impor yang tinggi.',
+          D: 'Meningkatkan kualitas dan inovasi produk dalam negeri.',
+          E: 'Memfokuskan pada ekspor komoditas mentah untuk mendapatkan devisa.'
+        },
+        answer: 'D',
+        explanation: 'Peningkatan mutu, efisiensi, dan inovasi produk dalam negeri menciptakan daya saing yang sehat dan berkelanjutan di pasar global.'
+      },
+      {
+        id: 22, cat: 'TWK',
+        text: 'Pada masa perjuangan kemerdekaan Indonesia, berbagai elemen masyarakat bersatu padu melawan penjajah. Semangat kebersamaan dan kesadaran nasional menjadi kunci utama dalam meraih kemerdekaan. Bagaimana dampak positif semangat kebersamaan tersebut terhadap pembangunan negara pasca-kemerdekaan?',
+        options: {
+          A: 'Meningkatkan efisiensi dalam pembangunan infrastruktur.',
+          B: 'Memperkuat solidaritas sosial antar warga negara.',
+          C: 'Mendorong inovasi dan kreativitas dalam perekonomian.',
+          D: 'Menyebabkan konflik karena perbedaan pandangan politik.',
+          E: 'Mengurangi partisipasi masyarakat dalam pembangunan.'
+        },
+        answer: 'B',
+        explanation: 'Semangat persatuan memperkuat kohesi dan solidaritas sosial sebagai modal dasar pembangunan nasional.'
+      },
+      {
+        id: 23, cat: 'TWK',
+        text: 'Tekad kuat para pejuang kemerdekaan telah menginspirasi generasi muda untuk terus berinovasi dan berkontribusi pada kemajuan bangsa. Apa pengaruh tekad para pejuang kemerdekaan terhadap pendidikan dan pengembangan sumber daya manusia di Indonesia?',
+        options: {
+          A: 'Meningkatkan kualitas pendidikan melalui pengembangan kurikulum yang berorientasi pada nilai-nilai kebangsaan.',
+          B: 'Membatasi akses pendidikan hanya untuk kalangan tertentu.',
+          C: 'Mengabaikan pentingnya pendidikan dalam pembangunan bangsa.',
+          D: 'Menimbulkan ketimpangan pendidikan antar daerah.',
+          E: 'Menurunkan motivasi belajar pada generasi muda.'
+        },
+        answer: 'A',
+        explanation: 'Nilai kepahlawanan diinternalisasi ke dalam sistem pendidikan nasional untuk membentuk SDM yang unggul dan berkarakter kebangsaan.'
+      },
+      {
+        id: 24, cat: 'TWK',
+        text: 'Dalam rangka memperkuat kedaulatan negara dan melindungi hak-hak warga negara, pemerintah Indonesia mengambil langkah strategis dengan mengimplementasikan kebijakan pertahanan yang inklusif. Kebijakan ini dirancang untuk mengakomodasi kepentingan nasional di berbagai sektor. Berdasarkan narasi di atas, manakah dari opsi berikut yang paling mencerminkan prinsip dasar kebijakan pertahanan yang inklusif?',
+        options: {
+          A: 'Peningkatan anggaran militer untuk memperkuat pertahanan wilayah perbatasan.',
+          B: 'Kolaborasi antara pemerintah pusat dan daerah dalam pengelolaan sumber daya alam.',
+          C: 'Pengembangan program pendidikan wajib militer bagi warga negara.',
+          D: 'Integrasi nilai-nilai kebangsaan dalam kurikulum pendidikan nasional.',
+          E: 'Pemberdayaan masyarakat lokal melalui program pertahanan sipil.'
+        },
+        answer: 'E',
+        explanation: 'Pertahanan yang inklusif (Sishankamrata) melibatkan pemberdayaan seluruh komponen masyarakat sebagai kekuatan pendukung pertahanan negara.'
+      },
+      {
+        id: 25, cat: 'TWK',
+        text: 'Sebuah kapal asing memasuki wilayah laut ZEE Indonesia tanpa izin. Kapal tersebut terdeteksi membawa muatan ilegal dan melakukan aktivitas penangkapan ikan secara liar. Tindakan yang tepat untuk menegakkan hak berdaulat Indonesia dalam situasi ini adalah ...',
+        options: {
+          A: 'Menginformasikan kepada negara asal kapal tersebut dan meminta mereka untuk menarik kapalnya.',
+          B: 'Menangkap kapal tersebut dan membawa kru kapal ke pengadilan untuk diadili.',
+          C: 'Mengirimkan kapal patroli Indonesia untuk mengawal kapal asing tersebut keluar dari wilayah ZEE.',
+          D: 'Menegosiasikan perjanjian dengan negara asal kapal tersebut untuk mengatur akses ke sumber daya laut di ZEE.',
+          E: 'Menginformasikan kepada organisasi internasional terkait dan meminta bantuan mereka untuk menegakkan hukum di ZEE Indonesia.'
+        },
+        answer: 'B',
+        explanation: 'Berdasarkan UNCLOS 1982 dan UU Perikanan RI, Indonesia memiliki hak berdaulat untuk menangkap, memeriksa, dan mengadili pelaku pencurian ikan (illegal fishing) di ZEE.'
+      },
+      {
+        id: 26, cat: 'TWK',
+        text: 'Penulisan tanda baca dalam kalimat-kalimat berikut ini benar, kecuali...',
+        options: {
+          A: 'Oleh karena itu kita harus berhati-hati.',
+          B: 'Tabel 3.1 Tingkat Pemahaman Masyarakat Terhadap ZEE',
+          C: 'Randi membeli garam, gula, kaldu jamur, dan kecap di warung sebelah.',
+          D: 'Wow, ternyata kacamata itu sangat canggih!',
+          E: 'Kata Paman, "Jangan menengok ke belakang ketika berjalan di tengah kuburan."'
+        },
+        answer: 'A',
+        explanation: 'Ungkapan penghubung antarkalimat seperti "Oleh karena itu," wajib diikuti tanda koma setelahnya.'
+      },
+      {
+        id: 27, cat: 'TWK',
+        text: 'Penulisan singkatan yang tepat adalah ....',
+        options: {
+          A: 'Aziz Maxi, M.B.A adalah salah satu pembicara dalam Kongres Diaspora Indonesia ke-5',
+          B: 'Indonesia mengirimkan 378 personel polisi ke lima negara di Afrika dan Haiti untuk misi perdamaian PBB.',
+          C: 'Hengky Rumbino merupakan salah satu putra Papua yang menjadi pimpinan PT. Freeport Indonesia.',
+          D: 'Surat itu ditandatangani oleh Sekretaris Jenderal an. Menteri Keuangan.',
+          E: 'Faktor pendorong menguatnya rupiah ke level Rp 14.300,00 salah satunya adalah meningkatnya kepercayaan pasar terhadap kondisi ekonomi Indonesia.'
+        },
+        answer: 'B',
+        explanation: 'Singkatan PBB ditulis kapital tanpa titik. Pada A kurang tanda titik setelah A (M.B.A.), C salah karena PT tanpa titik, D salah seharusnya a.n., dan E salah karena Rp tidak dipisah spasi.'
+      },
+      {
+        id: 28, cat: 'TWK',
+        text: 'Pemerintah kota (Pemkot) Salatiga bersama Pemerintah Provinsi Jawa tengah dan PT Pertamina MOR IV berkoordinasi terkait penambahan stok hingga dua kali lipat elpiji sebagai langkah antisipasi dini supaya tidak terjadi kelangkaan elpiji di Kota Salatiga. Selama Ramadan hingga menjelang Lebaran diperkirakan kelangkaan elpiji tidak akan terjadi. Bulan sebelumnya, stok elpiji melon di Kota Salatiga hanya 2.240 tabung. Per Juni 2016 stok elpiji tiga kilogram bertambah menjadi 4.480. Ide pokok paragraf tersebut adalah...',
+        options: {
+          A: 'Kerjasama pemerintah Salatiga dengan pemprov Jawa tengah',
+          B: 'Upaya menanggulangi kelangkaan elpiji di Kota Salatiga',
+          C: 'Stok elpiji di Kota Salatiga',
+          D: 'Penambahan stok elpiji per Juni 2016',
+          E: 'Stok elpiji melon di Kota Salatiga'
+        },
+        answer: 'B',
+        explanation: 'Kalimat utama di awal paragraf menegaskan koordinasi penambahan stok sebagai upaya mengantisipasi/menanggulangi kelangkaan elpiji di Kota Salatiga.'
+      },
+      {
+        id: 29, cat: 'TWK',
+        text: '1) Seekor harimau Sumatera turun gunung hingga masuk ke sebuah pasar tradisional.\n2) Peristiwa tersebut terjadi pada hari Rabu, 14 November 2023.\n3) Para pedagang pun heboh karena harimau tersebut sempat menggegerkan seisi pasar yang berada di Kecamatan Pulau Burung.\n4) Suharyono, kepala BBKSDA (Badan Konservasi Sumber Daya Alam) Riau, mengatakan Harimau tersebut berkeliaran di sela-sela kios pedagang di dalam pasar.\n\nPenggunaan ejaan yang tidak tepat terdapat pada kalimat nomor...',
+        options: {
+          A: '1',
+          B: '2',
+          C: '3',
+          D: '4',
+          E: 'Tidak ada'
+        },
+        answer: 'D',
+        explanation: 'Pada kalimat 4, kata "kepala BBKSDA" (jabatan yang diikuti nama instansi) seharusnya ditulis kapital "Kepala", sedangkan kata "Harimau" di tengah kalimat bukan nama diri sehingga harus ditulis huruf kecil "harimau".'
+      },
+      {
+        id: 30, cat: 'TWK',
+        text: 'Berikut ini merupakan kalimat efektif kecuali...',
+        options: {
+          A: 'Alangkah indahnya taman laut Bunaken!',
+          B: 'Mari kita dukung Gerakan Cinta Bahasa Indonesia.',
+          C: '"Merdeka atau Mati!" seru Bung Tomo dalam pidatonya.',
+          D: 'Sajak "Pahlawanku" terdapat pada halaman 125 buku itu.',
+          E: 'Mereka memerlukan perabot rumah tangga kursi meja dan lemari.'
+        },
+        answer: 'E',
+        explanation: 'Kalimat E tidak efektif karena menghilangkan tanda baca rincian (seharusnya: "...perabot rumah tangga: kursi, meja, dan lemari.").'
+      },
+
+      // ==================== BAGIAN B: TIU (31 - 65) ====================
+      {
+        id: 31, cat: 'TIU',
+        text: 'Kalimat "Pak Herman, seorang peternak, merawat sapi dan kambing di peternakannya untuk dijual di pasar ternak" setara dengan...',
+        options: {
+          A: 'Rina, seorang dokter, memberikan konsultasi kesehatan kepada pasien di klinik setiap hari untuk membantu mereka sembuh dari penyakit.',
+          B: 'Budi, seorang penjual es krim, membuat es krim dengan berbagai rasa di rumahnya untuk dijual di toko.',
+          C: 'Lani, seorang penulis, menulis cerita pendek dan artikel di kamarnya untuk diterbitkan di majalah.',
+          D: 'Anton, seorang pelukis, melukis pemandangan alam di studionya untuk dipamerkan di galeri seni.',
+          E: 'Sinta, seorang penjahit, membuat baju dan celana di rumahnya untuk dijual di pasar.'
+        },
+        answer: 'E',
+        explanation: 'Pola kalimat: [Subjek, aposisi profesi], [predikat aktif] [2 objek jamak] di [tempat kerja] untuk dijual di [pasar]. Hanya opsi E yang memiliki dua objek ("baju dan celana") serta tujuan "dijual di pasar".'
+      },
+      {
+        id: 32, cat: 'TIU',
+        text: 'Hubungan objek pada kalimat "Pak Udin, seorang pedagang sayur, mengumpulkan sayur-sayuran dari petani lokal untuk dijual di pasar setiap pagi" setara dengan...',
+        options: {
+          A: 'Beni, seorang mekanik, memperbaiki motor dan mobil di bengkel setiap hari untuk memastikan kendaraan pelanggan berfungsi dengan baik.',
+          B: 'Susi, seorang guru, mengajar siswa-siswinya di sekolah setiap hari untuk memastikan mereka mendapatkan pendidikan yang baik.',
+          C: 'Dina, seorang ibu rumah tangga, memasak makanan bergizi di dapur setiap hari untuk keluarganya.',
+          D: 'Ratna, seorang penulis, menulis novel dan cerpen di rumahnya untuk diterbitkan.',
+          E: 'Tono, seorang nelayan, menangkap ikan dan udang di laut untuk dijual di pasar.'
+        },
+        answer: 'E',
+        explanation: 'Objek merupakan komoditas hasil alam/pangan yang diambil dari sumbernya untuk dijual di pasar.'
+      },
+      {
+        id: 33, cat: 'TIU',
+        text: 'Hubungan objek pada kalimat "Bu Siti, seorang penjual kue, membuat berbagai jenis kue di rumahnya untuk dijual di pasar pagi" setara dengan...',
+        options: {
+          A: 'Andi, seorang tukang kebun, merawat tanaman dan bunga di taman untuk memperindah lingkungan.',
+          B: 'Rina, seorang dokter, merawat pasien di rumah sakit untuk membantu mereka sembuh dari penyakit.',
+          C: 'Joko, seorang sopir, mengantar penumpang ke berbagai tujuan di kota untuk mendapatkan penghasilan.',
+          D: 'Lani, seorang ibu rumah tangga, memasak makanan bergizi untuk keluarganya setiap hari.',
+          E: 'Tini, seorang pengrajin, membuat kerajinan tangan di rumahnya untuk dijual di pasar seni.'
+        },
+        answer: 'E',
+        explanation: 'Subjek memproduksi barang ("membuat ...") di rumahnya untuk dijual di pasar spesifik.'
+      },
+      {
+        id: 34, cat: 'TIU',
+        text: 'Kalimat "Pak Dodi, seorang pembuat mebel, membuat kursi dan meja di bengkel kerjanya untuk dijual kepada pelanggan" setara dengan...',
+        options: {
+          A: 'Ari, seorang teknisi, memperbaiki peralatan elektronik di toko servis untuk memastikan barang-barang berfungsi dengan baik.',
+          B: 'Rina, seorang penulis, menulis novel di kamarnya untuk diterbitkan oleh penerbit terkenal.',
+          C: 'Budi, seorang montir, memperbaiki motor dan mobil di bengkel untuk memastikan kendaraan pelanggan berfungsi dengan baik.',
+          D: 'Susi, seorang guru, mengajar di sekolah setiap hari untuk memastikan siswa-siswinya mendapatkan pendidikan yang baik.',
+          E: 'Tono, seorang petani, menanam padi dan sayuran di sawah untuk dijual di pasar.'
+        },
+        answer: 'E',
+        explanation: 'Memiliki dua objek berpasangan ("padi dan sayuran") yang dihasilkan di tempat kerja ("di sawah") untuk dijual.'
+      },
+      {
+        id: 35, cat: 'TIU',
+        text: 'Kalimat "Bu Ani, seorang petani bunga, menanam berbagai jenis bunga di kebunnya untuk dijual di pasar bunga" setara dengan...',
+        options: {
+          A: 'Rudi, seorang pelukis, melukis pemandangan alam di studionya untuk dipamerkan di galeri seni.',
+          B: 'Sinta, seorang koki, memasak hidangan lezat di restoran untuk memuaskan pelanggan.',
+          C: 'Tono, seorang peternak, merawat sapi dan kambing di peternakannya untuk dijual di pasar ternak.',
+          D: 'Lina, seorang penjual kue, membuat berbagai jenis kue di rumahnya untuk dijual di toko.',
+          E: 'Budi, seorang pengrajin, membuat patung dan ukiran kayu di bengkel kerjanya untuk dijual di pasar seni.'
+        },
+        answer: 'C',
+        explanation: 'Pola budidaya/agraris di lahan sendiri ("di kebunnya" / "di peternakannya") untuk dijual di pasar khusus ("pasar bunga" / "pasar ternak").'
+      },
+      {
+        id: 36, cat: 'TIU',
+        text: 'Kalimat "Pak Joko, seorang tukang kayu, membuat lemari dan rak buku di bengkelnya untuk dijual di toko mebel" setara dengan...',
+        options: {
+          A: 'Susi, seorang perawat, memberikan perawatan medis kepada pasien di rumah sakit untuk membantu proses penyembuhan mereka.',
+          B: 'Budi, seorang sopir, mengantar penumpang ke berbagai tujuan di kota untuk mendapatkan penghasilan.',
+          C: 'Ari, seorang mekanik, memperbaiki sepeda motor dan mobil di bengkel untuk memastikan kendaraan pelanggan dalam kondisi prima.',
+          D: 'Tono, seorang petani, menanam padi dan sayuran di sawah untuk dijual di pasar.',
+          E: 'Sinta, seorang desainer busana, membuat desain pakaian di rumahnya untuk ditampilkan di acara mode.'
+        },
+        answer: 'D',
+        explanation: 'Struktur predikat aktif menghasilkan dua objek konkret untuk dijual di pasar/toko.'
+      },
+      {
+        id: 37, cat: 'TIU',
+        text: 'Sebagian tas yang penuh sudah dilabeli.\nSemua tas yang penuh tidak dapat diisi lagi.\nTas milik Ratna sudah dilabeli.\n\nSimpulan yang tepat adalah ...',
+        options: {
+          A: 'Tas Ratna masih dapat diisi dan dilabeli',
+          B: 'Tas Ratna belum penuh dilabeli',
+          C: 'Tas Ratna tidak dapat diisi lagi',
+          D: 'Tas Ratna dilabeli untuk diisi',
+          E: 'Tidak ada kesimpulan yang dapat ditarik'
+        },
+        answer: 'E',
+        explanation: 'Premis hanya menyebut "Sebagian tas yang penuh sudah dilabeli", bukan "Semua yang dilabeli pasti penuh". Jadi tas Ratna belum tentu penuh, sehingga tidak dapat ditarik kesimpulan pasti.'
+      },
+      {
+        id: 38, cat: 'TIU',
+        text: 'Orang yang berbadan ramping pasti bertubuh kurus.\nSemua orang yang berbadan kurus memiliki kategori underweight pada BMI.\nKevin adalah orang yang tidak underweight.\n\nSimpulan yang tepat adalah ...',
+        options: {
+          A: 'Kevin adalah orang overweight',
+          B: 'Kevin tidak bertubuh ramping',
+          C: 'Kevin belum tentu kurus',
+          D: 'Kevin pasti ramping',
+          E: 'Tidak ada kesimpulan yang dapat ditarik'
+        },
+        answer: 'B',
+        explanation: 'Silogisme: Ramping -> Kurus -> Underweight. Kontraposisi (Modus Tollens): Tidak underweight -> Tidak kurus -> Tidak ramping.'
+      },
+      {
+        id: 39, cat: 'TIU',
+        text: '12, 16, 21, 27, 34, 42, ..., ...',
+        options: {
+          A: '50, 60',
+          B: '51, 61',
+          C: '50, 61',
+          D: '51, 60',
+          E: '51, 62'
+        },
+        answer: 'B',
+        explanation: 'Pola selisih bertingkat: +4, +5, +6, +7, +8. Maka berikutnya 42 + 9 = 51, dan 51 + 10 = 61.'
+      },
+      {
+        id: 40, cat: 'TIU',
+        text: '11, 23, 34, 57, 91, ...',
+        options: {
+          A: '103',
+          B: '148',
+          C: '138',
+          D: '118',
+          E: '124'
+        },
+        answer: 'B',
+        explanation: 'Deret Fibonacci: 11+23=34; 23+34=57; 34+57=91; maka suku berikutnya 57 + 91 = 148.'
+      },
+      {
+        id: 41, cat: 'TIU',
+        text: 'B, C, P, Q, D, E, R, S, F, ..., ...',
+        options: {
+          A: 'T, U',
+          B: 'G, T',
+          C: 'G, H',
+          D: 'H, U',
+          E: 'H, T'
+        },
+        answer: 'B',
+        explanation: 'Dua larik berpasangan: (B,C), (P,Q), (D,E), (R,S), lalu berikutnya (F,G) dan (T,U). Dua huruf setelah F adalah G, T.'
+      },
+      {
+        id: 42, cat: 'TIU',
+        text: 'M, N, O, J, K, L, G, H, I, ...',
+        options: {
+          A: 'D',
+          B: 'E',
+          C: 'C',
+          D: 'A',
+          E: 'B'
+        },
+        answer: 'A',
+        explanation: 'Kelompok 3 huruf urut maju yang mundur bloknya: (M-N-O), (J-K-L), (G-H-I), berikutnya (D-E-F). Huruf pertamanya D.'
+      },
+      {
+        id: 43, cat: 'TIU',
+        text: 'Dalam sebuah pertandingan telah ditentukan 10 orang semifinalis. Jika dari keseluruhan semifinalis tersebut akan dipilih 5 orang yang akan menjadi finalis, maka ada berapa cara untuk mendapatkan 5 orang finalis tersebut?',
+        options: {
+          A: '3024 cara',
+          B: '30240 cara',
+          C: '2520 cara',
+          D: '252 cara',
+          E: '126 cara'
+        },
+        answer: 'D',
+        explanation: 'Pemilihan tanpa memperhatikan urutan menggunakan Kombinasi: C(10,5) = (10×9×8×7×6) / (5×4×3×2×1) = 252 cara.'
+      },
+      {
+        id: 44, cat: 'TIU',
+        text: 'Nilai rata-rata pelajaran Biologi beberapa orang siswa adalah 78. Ketika nilai Rico sebesar 90 digabungkan, rata-ratanya naik menjadi 80. Berapa jumlah siswa termasuk Rico?',
+        options: {
+          A: '5',
+          B: '6',
+          C: '7',
+          D: '8',
+          E: '9'
+        },
+        answer: 'B',
+        explanation: 'Misal jumlah awal = n. (78n + 90) / (n + 1) = 80 -> 78n + 90 = 80n + 80 -> 2n = 10 -> n = 5. Termasuk Rico = 5 + 1 = 6 siswa.'
+      },
+      {
+        id: 45, cat: 'TIU',
+        text: 'Jarak antara kota A dan kota B adalah 12 cm di dalam peta. Dengan skala 3 : 4.000.000, maka berapakah jarak sebenarnya kota A dengan B?',
+        options: {
+          A: '1,6 km',
+          B: '16 km',
+          C: '160 km',
+          D: '1.600 km',
+          E: '16.000 km'
+        },
+        answer: 'C',
+        explanation: 'JS = JP / Skala = 12 × (4.000.000 / 3) = 4 × 4.000.000 cm = 16.000.000 cm = 160 km.'
+      },
+      {
+        id: 46, cat: 'TIU',
+        text: 'Sebuah segitiga memiliki alas yang sama dengan sebuah persegi. Bila segitiga yang dimaksud adalah segitiga sama sisi, maka berapa perbandingan keliling segitiga dengan keliling persegi?',
+        options: {
+          A: '1 : 3',
+          B: '1 : 2',
+          C: '3 : 4',
+          D: '4 : 3',
+          E: '3 : 1'
+        },
+        answer: 'C',
+        explanation: 'Misal panjang sisi = s. Keliling segitiga sama sisi = 3s, keliling persegi = 4s. Perbandingannya 3 : 4.'
+      },
+      {
+        id: 47, cat: 'TIU',
+        text: 'Untuk membuat 10 gelas sari jeruk dibutuhkan 1/5 peti kecil jeruk. Berat keseluruhan dalam 1 peti kecil adalah 5 kilogram. Seseorang mempunyai 2 peti kecil jeruk. Berapa kilogram berat jeruk yang tersisa padanya jika ia membuat 35 gelas sari jeruk?',
+        options: {
+          A: '3,5 kg',
+          B: '4,5 kg',
+          C: '5,5 kg',
+          D: '6,5 kg',
+          E: '7,5 kg'
+        },
+        answer: 'D',
+        explanation: '10 gelas = 1/5 × 5 kg = 1 kg jeruk. Untuk 35 gelas butuh 3,5 kg. Total awal 2 peti = 10 kg. Sisa = 10 - 3,5 = 6,5 kg.'
+      },
+      {
+        id: 48, cat: 'TIU',
+        text: 'Sebanyak 4 orang siswa memiliki jadwal olahraga yang berbeda-beda:\n- Rico olahraga rutin setiap 4 hari sekali\n- Tantri olahraga 2 hari berturut-turut, kemudian break 2 hari, dan berulang lagi\n- Ivan olahraga 4 hari berturut-turut, kemudian break 1 hari, dan berulang lagi\n- Satria olahraga 3 hari sekali\n\nBila mereka memulai rutinitas berolahraga bersama-sama sejak hari ke-1, kapan sekiranya mereka akan berolahraga bersama lagi?',
+        options: {
+          A: 'Di hari ke 29',
+          B: 'Di hari ke 30',
+          C: 'Di hari ke 31',
+          D: 'Di hari ke 60',
+          E: 'Di hari ke 61'
+        },
+        answer: 'E',
+        explanation: 'Siklus masing-masing: Rico = 4 hari, Tantri = 4 hari (hari 1,2), Ivan = 5 hari (hari 1,2,3,4), Satria = 3 hari. KPK(4, 4, 5, 3) = 60. Karena mulai hari ke-1, bertemu lagi di hari ke 1 + 60 = 61.'
+      },
+      {
+        id: 49, cat: 'TIU',
+        text: 'Berdasarkan soal sebelumnya (jadwal olahraga Rico, Tantri, Ivan, dan Satria), siapakah yang tidak pernah berolahraga sendirian?',
+        options: {
+          A: 'Rico',
+          B: 'Tantri',
+          C: 'Ivan',
+          D: 'Satria',
+          E: 'Tidak ada'
+        },
+        answer: 'A',
+        explanation: 'Rico olahraga setiap 4 hari sekali (hari ke-1, 5, 9, 13, ... yaitu hari ke-(4k+1)). Tantri olahraga setiap hari ke-(4k+1) dan (4k+2). Artinya setiap kali Rico berolahraga, Tantri selalu ikut berolahraga pada hari yang sama!'
+      },
+      {
+        id: 50, cat: 'TIU',
+        text: '0,667 + 0,12 × (-3) = ...',
+        options: {
+          A: '-0,073',
+          B: '0,307',
+          C: '0,703',
+          D: '-0,703',
+          E: '-0,307'
+        },
+        answer: 'B',
+        explanation: 'Dahulukan perkalian: 0,12 × (-3) = -0,36. Lalu 0,667 - 0,360 = 0,307.'
+      },
+      {
+        id: 51, cat: 'TIU',
+        text: '√625 + √576 + 9² = ...',
+        options: {
+          A: '120',
+          B: '130',
+          C: '139',
+          D: '58',
+          E: '40'
+        },
+        answer: 'B',
+        explanation: '√625 = 25, √576 = 24, 9² = 81. Jumlah = 25 + 24 + 81 = 130.'
+      },
+      {
+        id: 52, cat: 'TIU',
+        text: '(3/4) × 288 + (4/3) × 27 - (6/15) × 120 = ...',
+        options: {
+          A: '204',
+          B: '240',
+          C: '300',
+          D: '306',
+          E: '480'
+        },
+        answer: 'A',
+        explanation: '(3/4 × 288 = 216) + (4/3 × 27 = 36) - (6/15 × 120 = 48) = 216 + 36 - 48 = 204.'
+      },
+      {
+        id: 53, cat: 'TIU',
+        text: '39% dari 700 sama dengan 26% dari ...',
+        options: {
+          A: '600',
+          B: '750',
+          C: '800',
+          D: '950',
+          E: '1050'
+        },
+        answer: 'E',
+        explanation: '39% × 700 = 26% × X -> X = (39 × 700) / 26 = (3 × 700) / 2 = 1050.'
+      },
+      {
+        id: 54, cat: 'TIU',
+        text: 'Amar membeli 10 buah buku, masing-masing seharga 90.000 rupiah. Amar hendak menjual kembali buku-buku tersebut. Apabila Amar hanya ingin menjual 9 buku, untuk mendapatkan keuntungan 12% dari harga beli total, maka tiap-tiap buku harus dijual seharga...',
+        options: {
+          A: '100.800 rupiah',
+          B: '108.000 rupiah',
+          C: '112.000 rupiah',
+          D: '120.000 rupiah',
+          E: '142.000 rupiah'
+        },
+        answer: 'C',
+        explanation: 'Modal total = 10 × 90.000 = 900.000. Target jual (+12%) = 112% × 900.000 = 1.008.000. Harga per buku (9 buku) = 1.008.000 / 9 = 112.000 rupiah.'
+      },
+      {
+        id: 55, cat: 'TIU',
+        text: 'Jika sebuah piramida dengan alas persegi panjang diubah sehingga panjang persegi panjangnya ditambah 3 kali lipat, dan lebarnya dibuat setengah aslinya, maka bagaimana tinggi piramidanya agar volume piramidanya tetap sama?',
+        options: {
+          A: 'Dibiarkan saja',
+          B: 'Dibuat 2 kali lipat aslinya',
+          C: 'Dibuat setengah dari aslinya',
+          D: 'Ditambah 2 kali lipat aslinya',
+          E: 'Ditambah setengah dari aslinya'
+        },
+        answer: 'C',
+        explanation: 'Panjang "ditambah 3 kali lipat" menjadi p + 3p = 4p. Lebar baru = 1/2 l. Luas alas baru = 4p × 1/2 l = 2 pl (2 kali lipat). Agar volume (1/3 × Luas alas × t) tetap, maka tinggi harus dibuat setengah dari aslinya.'
+      },
+      {
+        id: 56, cat: 'TIU',
+        text: 'Ban dengan diameter 37,5 cm berputar sebanyak 48 kali untuk menempuh jarak dari A ke B. Dengan jarak yang sama, berapa putaran yang terjadi bila bannya berdiameter 40 cm?',
+        options: {
+          A: '40 kali',
+          B: '45 kali',
+          C: '50 kali',
+          D: '60 kali',
+          E: '75 kali'
+        },
+        answer: 'B',
+        explanation: 'Perbandingan berbalik nilai: d1 × n1 = d2 × n2 -> 37,5 × 48 = 40 × n2 -> n2 = 1800 / 40 = 45 kali.'
+      },
+      {
+        id: 57, cat: 'TIU',
+        text: 'Jarak antara Cilacap dan Bandung adalah 261 kilometer. Jika jarak antara Cilacap dan Bandung dalam peta adalah 12 centimeter, maka berapakah skala pada peta tersebut?',
+        options: {
+          A: '1 : 2.175.000',
+          B: '1 : 2.275.000',
+          C: '1 : 2.165.000',
+          D: '1 : 2.200.000',
+          E: '1 : 2.075.000'
+        },
+        answer: 'A',
+        explanation: '261 km = 26.100.000 cm. Skala = 12 : 26.100.000 = 1 : 2.175.000.'
+      },
+      {
+        id: 58, cat: 'TIU',
+        text: 'Dalam sebuah peringkat, terlihat suatu peringkat 5 orang peserta seperti berikut:\n- Andi berada persis di 1 peringkat di bawah Citra\n- Citra bukan berada di peringkat 1\n- Doni memiliki posisi lebih tinggi dari Eka\n- Bunga memiliki posisi lebih rendah dari Doni\n\nDari soal ini, hal yang sudah pasti adalah...',
+        options: {
+          A: 'Doni peringkat 1',
+          B: 'Bunga peringkat terakhir',
+          C: 'Citra peringkat 3',
+          D: 'Andi peringkat 3',
+          E: 'Bunga peringkat 2'
+        },
+        answer: 'A',
+        explanation: 'Citra bukan peringkat 1, Andi di bawah Citra (Andi bukan 1), Eka di bawah Doni (Eka bukan 1), Bunga di bawah Doni (Bunga bukan 1). Maka satu-satunya yang pasti peringkat 1 adalah Doni.'
+      },
+      {
+        id: 59, cat: 'TIU',
+        text: 'Berdasarkan soal sebelumnya, bila Eka (Eko) peringkat 2 dan Bunga berada di posisi yang lebih tinggi dari Citra, maka Bunga berada di peringkat...',
+        options: {
+          A: '1',
+          B: '3',
+          C: '4',
+          D: '5',
+          E: 'Tidak dapat ditentukan'
+        },
+        answer: 'B',
+        explanation: 'Peringkat 1 = Doni, Peringkat 2 = Eko. Tersisa peringkat 3, 4, 5 untuk Bunga, Citra, Andi. Karena Bunga > Citra > Andi, maka urutan 3-4-5 adalah Bunga (3), Citra (4), Andi (5).'
+      },
+      {
+        id: 60, cat: 'TIU',
+        text: 'Berdasarkan soal sebelumnya, bila Doni peringkat 1 dan Andi peringkat 3, maka Eka (Eko) berada di peringkat...',
+        options: {
+          A: '1',
+          B: '2',
+          C: '4',
+          D: '5',
+          E: 'Tidak dapat ditentukan'
+        },
+        answer: 'E',
+        explanation: 'Jika Doni = 1 dan Andi = 3, maka Citra (1 peringkat di atas Andi) = 2. Tersisa peringkat 4 dan 5 untuk Eko dan Bunga tanpa keterangan pembanding di antara keduanya, sehingga tidak dapat ditentukan.'
+      },
+      {
+        id: 61, cat: 'TIU',
+        text: 'Perhatikan keempat gambar belah ketupat di bawah ini. Gambar manakah yang berbeda dengan gambar lainnya?',
+        options: {
+          A: 'Gambar A',
+          B: 'Gambar B',
+          C: 'Gambar C',
+          D: 'Gambar D',
+          E: 'Tidak ada yang sesuai'
+        },
+        answer: 'D',
+        explanation: 'Gambar A, B, dan C merupakan hasil rotasi bangun yang sama (panah menunjuk ke arah rotasi searah jarum jam), sedangkan Gambar D arah panahnya berlawanan (hasil pencerminan).'
+      },
+      {
+        id: 62, cat: 'TIU',
+        text: 'Tentukan 1 gambar di bawah ini yang berbeda dengan gambar lainnya berdasarkan pola jumlah simbol petir.',
+        options: {
+          A: 'Gambar A',
+          B: 'Gambar B',
+          C: 'Gambar C',
+          D: 'Gambar D',
+          E: 'Gambar E'
+        },
+        answer: 'B',
+        explanation: 'Kotak A (3), C (5), D (7), dan E (9) semuanya memiliki jumlah simbol petir ganjil dan memiliki titik pusat di tengah, sedangkan kotak B berjumlah genap (4) tanpa simbol di tengah.'
+      },
+      {
+        id: 63, cat: 'TIU',
+        text: 'Pilih 1 gambar kubus yang cocok jika jaring-jaring di bawah ini dilipat.',
+        options: {
+          A: 'Gambar A',
+          B: 'Gambar B',
+          C: 'Gambar C',
+          D: 'Gambar D',
+          E: 'Gambar E'
+        },
+        answer: 'B',
+        explanation: 'Sisi lingkaran hitam penuh bersebelahan langsung dengan sisi arsir abu-abu dan sisi persegi hitam kecil di samping kanan bawah.'
+      },
+      {
+        id: 64, cat: 'TIU',
+        text: 'Tentukan 1 gambar yang memiliki persamaan (hasil rotasi identik) dengan gambar soal.',
+        options: {
+          A: 'Gambar A',
+          B: 'Gambar B',
+          C: 'Gambar C',
+          D: 'Gambar D',
+          E: 'Gambar E'
+        },
+        answer: 'C',
+        explanation: 'Gambar C merupakan hasil rotasi 90 derajat searah jarum jam dari gambar utama dengan posisi titik dan garis menyiku yang tetap konsisten.'
+      },
+      {
+        id: 65, cat: 'TIU',
+        text: 'Tentukan 1 gambar di bawah ini yang berbeda dengan gambar lainnya.',
+        options: {
+          A: 'Gambar A',
+          B: 'Gambar B',
+          C: 'Gambar C',
+          D: 'Gambar D',
+          E: 'Gambar E'
+        },
+        answer: 'C',
+        explanation: 'Gambar A, B, D, dan E memiliki pasangan satu bintang hitam dan satu bintang putih yang saling berotasi, sedangkan Gambar C memiliki dua bintang hitam.'
+      },
+
+      // ==================== BAGIAN C: TKP STANDAR PKD TNI (66 - 110) ====================
+      {
+        id: 66, cat: 'TKP',
+        text: 'Anda adalah seorang aktivis yang peduli dengan isu-isu toleransi dan pluralisme di Indonesia. Anda mendengar bahwa ada sekelompok orang yang berencana melakukan aksi intoleran terhadap kelompok minoritas di daerah Anda. Sikap apa yang akan Anda pilih untuk mencegah aksi tersebut?',
+        options: {
+          A: 'Mengajak kelompok minoritas untuk pindah ke tempat yang lebih aman',
+          B: 'Melaporkan rencana aksi intoleran tersebut ke pihak berwenang',
+          C: 'Mengadakan dialog dengan kelompok yang berencana melakukan aksi intoleran tersebut',
+          D: 'Menggalang dukungan dari masyarakat sipil untuk melawan aksi intoleran tersebut',
+          E: 'Menyebarkan informasi dan edukasi tentang pentingnya toleransi dan pluralisme'
+        },
+        weights: { B: 5, C: 4, E: 3, D: 2, A: 1 },
+        explanation: 'Standar PKD TNI (Anti-Radikalisme & Keamanan): Mencegah ancaman gangguan keamanan/intoleransi secara prosedural dengan segera melapor kepada aparat berwenang (5) agar ditangani secara sah dan mencegah bentrokan fisik.'
+      },
+      {
+        id: 67, cat: 'TKP',
+        text: 'Anda adalah seorang guru di sebuah sekolah menengah. Anda memiliki seorang rekan kerja yang bernama Andika, yang juga mengajar mata pelajaran yang sama dengan Anda. Andika adalah seorang guru yang berpengalaman dan kompeten, tetapi dia sering terlambat datang ke sekolah dan mengabaikan tugas-tugas administrasi. Anda merasa tidak nyaman dengan sikap Andika, karena Anda harus menanggung beban kerja yang lebih berat dan menjelaskan kepada kepala sekolah mengapa Andika sering absen. Anda ingin menjalin dan memelihara hubungan profesional yang baik dengan Andika, tetapi Anda juga tidak ingin membiarkan masalah ini berlarut-larut. Apa yang akan Anda lakukan?',
+        options: {
+          A: 'Anda mengajak Andika untuk berbicara secara pribadi, dan menyampaikan kekecewaan Anda secara jujur dan sopan. Anda menanyakan apakah ada masalah yang sedang dihadapi Andika, dan menawarkan bantuan jika diperlukan. Anda juga mengingatkan Andika tentang tanggung jawabnya sebagai guru, dan meminta Andika untuk lebih disiplin dan bertanggung jawab.',
+          B: 'Anda mengabaikan perilaku Andika, dan berusaha untuk tidak terpengaruh olehnya. Anda fokus pada pekerjaan Anda sendiri, dan tidak mencampuri urusan Andika.',
+          C: 'Anda melaporkan perilaku Andika kepada kepala sekolah, dan meminta kepala sekolah untuk memberikan sanksi atau teguran kepada Andika.',
+          D: 'Anda mencari tahu alasan di balik perilaku Andika, dengan bertanya kepada rekan-rekan kerja lainnya atau keluarga Andika.',
+          E: 'Anda mengajak Andika untuk bergabung dengan kegiatan-kegiatan yang bisa meningkatkan kinerja dan motivasi Andika, seperti pelatihan, seminar, atau studi banding.'
+        },
+        weights: { A: 5, E: 4, C: 3, D: 2, B: 1 },
+        explanation: 'Standar PKD TNI (Jejaring Kerja & Kedisiplinan): Komunikasi asertif secara langsung, empatik, namun tetap mengingatkan tanggung jawab dan disiplin (5).'
+      },
+      {
+        id: 68, cat: 'TKP',
+        text: 'Anda adalah seorang karyawan di sebuah perusahaan yang sedang mengadakan program pengembangan diri dan pelatihan untuk meningkatkan keterampilan dan koneksi dalam jejaring kerja. Anda ingin mengikuti program tersebut dengan maksimal dan mendapatkan manfaat yang optimal. Apa yang akan Anda lakukan?',
+        options: {
+          A: 'Anda mengikuti program tersebut dengan pasif dan hanya mendengarkan apa yang disampaikan oleh pembicara dan fasilitator',
+          B: 'Anda mengikuti program tersebut dengan aktif dan berpartisipasi dalam setiap sesi dan kegiatan yang diselenggarakan',
+          C: 'Anda mengikuti program tersebut dengan selektif dan hanya menghadiri sesi dan kegiatan yang sesuai dengan minat dan kebutuhan Anda',
+          D: 'Anda mengikuti program tersebut dengan kritis dan mengevaluasi setiap sesi dan kegiatan yang diselenggarakan',
+          E: 'Anda mengikuti program tersebut dengan kolaboratif dan menjalin hubungan dan komunikasi dengan peserta dan narasumber lainnya'
+        },
+        weights: { E: 5, B: 4, D: 3, C: 2, A: 1 },
+        explanation: 'Aspek Jejaring Kerja: Fokus soal adalah "koneksi dalam jejaring kerja", sehingga bersikap kolaboratif dan menjalin komunikasi aktif dengan peserta dan narasumber bernilai tertinggi (5).'
+      },
+      {
+        id: 69, cat: 'TKP',
+        text: 'Andika adalah seorang pemuda yang bekerja di sebuah perusahaan multinasional. Ia sering bertemu dan berkomunikasi dengan klien dan rekan kerja dari berbagai negara dan budaya. Ia ingin meningkatkan keterampilan dan kompetensinya dalam berinteraksi dengan orang-orang yang berbeda dengan dirinya. Apa yang sebaiknya Andika lakukan?',
+        options: {
+          A: 'Membaca dan menonton buku, film, atau acara yang berkaitan dengan tradisi dan adat istiadat dari negara dan budaya yang berbeda dengan dirinya.',
+          B: 'Mengikuti kursus atau pelatihan yang berkaitan dengan tradisi dan adat istiadat dari negara dan budaya yang berbeda dengan dirinya.',
+          C: 'Mengunjungi dan mengenal tempat-tempat wisata, kuliner, atau seni yang berkaitan dengan tradisi dan adat istiadat dari negara dan budaya yang berbeda dengan dirinya.',
+          D: 'Berinteraksi dan berteman dengan orang-orang yang berasal dari negara dan budaya yang berbeda dengan dirinya dan belajar dari pengalaman mereka.',
+          E: 'Menghormati dan mengikuti tradisi dan adat istiadat yang berlaku di negara dan budaya yang berbeda dengan dirinya saat berada di sana atau berhubungan dengan mereka.'
+        },
+        weights: { D: 5, E: 4, B: 3, A: 2, C: 1 },
+        explanation: 'Aspek Sosial Budaya: Interaksi langsung dan membangun pertemanan lintas budaya adalah cara paling efektif untuk mengasah kompetensi sosial budaya (5).'
+      },
+      {
+        id: 70, cat: 'TKP',
+        text: 'Anda adalah seorang guru TIK di sebuah SMA. Anda ingin mengenalkan VR dan AR kepada siswa Anda sebagai teknologi yang inovatif dan bermanfaat. Namun, Anda juga mengetahui bahwa VR dan AR membutuhkan perangkat dan aplikasi yang mahal dan tidak mudah didapatkan. Apa yang akan Anda lakukan?',
+        options: {
+          A: 'Membeli perangkat dan aplikasi VR dan AR dengan menggunakan dana pribadi atau bantuan dari pihak lain.',
+          B: 'Mencari perangkat dan aplikasi VR dan AR yang gratis atau murah di internet atau toko online.',
+          C: 'Mengajukan proposal kepada sekolah atau dinas pendidikan untuk mendapatkan perangkat dan aplikasi VR dan AR.',
+          D: 'Menggunakan perangkat dan aplikasi VR dan AR yang ada di laboratorium atau perpustakaan sekolah atau kota.',
+          E: 'Menggunakan media lain seperti video, gambar, atau simulasi untuk menjelaskan VR dan AR kepada siswa.'
+        },
+        weights: { D: 5, C: 4, E: 3, B: 2, A: 1 },
+        explanation: 'Aspek TIK & Efisiensi Sumber Daya: Memanfaatkan fasilitas yang sudah tersedia secara optimal terlebih dahulu (5), diikuti pengajuan resmi ke institusi (4).'
+      },
+      {
+        id: 71, cat: 'TKP',
+        text: 'Anda adalah seorang kepala kantor pelayanan publik. Anda ingin mengembangkan kompetensi pegawai-pegawai Anda dalam memberikan pelayanan yang profesional, transparan, dan akuntabel kepada masyarakat. Sikap atau tindakan apa yang akan Anda lakukan?',
+        options: {
+          A: 'Menyusun dan menetapkan visi, misi, dan tujuan kantor pelayanan publik yang sesuai dengan kebutuhan dan harapan masyarakat.',
+          B: 'Menyediakan fasilitas, sarana, dan prasarana yang mendukung proses dan hasil pelayanan publik yang optimal.',
+          C: 'Menyelenggarakan program-program pengembangan sumber daya manusia, seperti bimbingan, supervisi, atau mentoring, untuk meningkatkan kompetensi pegawai-pegawai.',
+          D: 'Menyusun dan menerapkan sistem pengukuran dan penilaian kinerja pegawai-pegawai berdasarkan indikator dan standar pelayanan publik yang jelas dan objektif.',
+          E: 'Memberikan penghargaan, insentif, atau sanksi kepada pegawai-pegawai sesuai dengan kinerja dan perilaku mereka dalam memberikan pelayanan publik.'
+        },
+        weights: { C: 5, D: 4, E: 3, B: 2, A: 1 },
+        explanation: 'Aspek Pelayanan Publik & Kepemimpinan: Pertanyaan menekankan "mengembangkan kompetensi pegawai", sehingga program pembinaan/mentoring SDM adalah jawaban paling tepat (5).'
+      },
+      {
+        id: 72, cat: 'TKP',
+        text: 'Anda adalah seorang anggota organisasi masyarakat sipil yang bergerak di bidang pendidikan. Anda mengetahui bahwa ada beberapa sekolah di daerah Anda yang mengajarkan paham radikal kepada siswa-siswanya. Tindakan apa yang akan Anda lakukan untuk mengatasi masalah tersebut?',
+        options: {
+          A: 'Mengadakan pelatihan dan bimbingan bagi guru-guru yang terlibat dalam pengajaran paham radikal',
+          B: 'Membuat program alternatif yang menawarkan kurikulum yang lebih inklusif dan moderat',
+          C: 'Mengajukan tuntutan hukum terhadap sekolah-sekolah yang mengajarkan paham radikal',
+          D: 'Menyelenggarakan kampanye dan advokasi untuk menarik perhatian publik dan pemerintah terhadap masalah tersebut',
+          E: 'Melakukan kajian dan penelitian untuk mengungkap dampak dan akar masalah dari paham radikal'
+        },
+        weights: { D: 5, B: 4, A: 3, E: 2, C: 1 },
+        explanation: 'Aspek Anti-Radikalisme: Sebagai anggota ormas pendidikan, mengadvokasi dan menarik perhatian pemerintah/otoritas pendidikan agar segera menindak sekolah tersebut secara resmi adalah langkah paling berdampak (5).'
+      },
+      {
+        id: 73, cat: 'TKP',
+        text: 'Anda adalah seorang dokter di sebuah rumah sakit. Anda memiliki akses ke data medis pasien Anda, yang bersifat rahasia dan sensitif. Anda ingin menggunakan data tersebut untuk melakukan penelitian ilmiah yang bermanfaat bagi kesehatan masyarakat. Apa yang akan Anda lakukan?',
+        options: {
+          A: 'Anda akan meminta izin dari pasien Anda sebelum menggunakan data mereka untuk penelitian, serta menjelaskan tujuan dan manfaat penelitian tersebut.',
+          B: 'Anda akan menghapus atau menyamarkan informasi pribadi pasien Anda, seperti nama, alamat, nomor identitas, atau foto, sebelum menggunakan data mereka untuk penelitian.',
+          C: 'Anda akan mengikuti kode etik dan standar profesional yang berlaku di bidang kedokteran, serta menghormati hak dan kewajiban pasien Anda.',
+          D: 'Anda akan melindungi data pasien Anda dari kemungkinan pencurian, kebocoran, atau penyalahgunaan oleh pihak yang tidak berwenang, dengan menggunakan teknologi enkripsi atau keamanan yang memadai.',
+          E: 'Anda akan berbagi hasil penelitian Anda dengan pasien Anda, serta memberikan saran atau rekomendasi yang sesuai dengan kondisi kesehatan mereka.'
+        },
+        weights: { A: 5, C: 4, B: 3, D: 2, E: 1 },
+        explanation: 'Aspek Profesionalisme & Etika: Informed consent (meminta izin langsung dari pemilik data medis) merupakan syarat mutlak dalam etika penelitian dan kerahasiaan data (5).'
+      },
+      {
+        id: 74, cat: 'TKP',
+        text: 'Anda adalah seorang peserta dalam program pengembangan diri dan pelatihan yang diselenggarakan oleh sebuah lembaga profesional. Anda mengetahui bahwa ada banyak peserta lain yang berasal dari berbagai latar belakang dan bidang kerja. Anda ingin memanfaatkan program tersebut untuk memperluas dan memperkuat koneksi dalam jejaring kerja Anda. Apa yang akan Anda lakukan?',
+        options: {
+          A: 'Anda mengisolasi diri dan tidak berinteraksi dengan peserta lain karena merasa tidak nyaman atau tidak percaya diri',
+          B: 'Anda bersikap ramah dan sopan dengan peserta lain tetapi tidak berusaha untuk mengenal mereka lebih jauh',
+          C: 'Anda bersikap terbuka dan tertarik dengan peserta lain dan mencoba untuk mengetahui latar belakang dan bidang kerja mereka',
+          D: 'Anda bersikap proaktif dan inisiatif dengan peserta lain dan mencoba untuk menawarkan atau meminta bantuan dan kerjasama',
+          E: 'Anda bersikap profesional dan etis dengan peserta lain dan mencoba untuk memberikan atau meminta referensi dan rekomendasi'
+        },
+        weights: { D: 5, C: 4, E: 3, B: 2, A: 1 },
+        explanation: 'Aspek Jejaring Kerja: Sikap proaktif dan inisiatif membangun kerja sama nyata menghasilkan koneksi profesional yang kuat dan saling menguntungkan (5).'
+      },
+      {
+        id: 75, cat: 'TKP',
+        text: 'Rizal adalah seorang guru di sebuah sekolah dasar. Ia ingin mengembangkan kurikulum dan metode pembelajaran yang dapat mengajarkan nilai-nilai keberagaman budaya kepada murid-muridnya. Ia ingin membuat sebuah proyek yang dapat melibatkan partisipasi dan kreativitas murid-muridnya. Apa yang sebaiknya Rizal lakukan?',
+        options: {
+          A: 'Membuat sebuah pameran yang menampilkan hasil karya seni atau kerajinan yang berkaitan dengan tradisi dan adat istiadat dari berbagai suku dan agama.',
+          B: 'Membuat sebuah festival yang menampilkan pertunjukan tari, musik, atau teater yang berkaitan dengan tradisi dan adat istiadat dari berbagai suku dan agama.',
+          C: 'Membuat sebuah buku yang menampilkan cerita, puisi, atau dongeng yang berkaitan dengan tradisi dan adat istiadat dari berbagai suku dan agama.',
+          D: 'Membuat sebuah permainan yang menampilkan teka-teki, kuis, atau tantangan yang berkaitan dengan tradisi dan adat istiadat dari berbagai suku dan agama.',
+          E: 'Membuat sebuah diskusi yang menampilkan opini, argumen, atau solusi yang berkaitan dengan tradisi dan adat istiadat dari berbagai suku dan agama.'
+        },
+        weights: { A: 5, B: 4, D: 3, C: 2, E: 1 },
+        explanation: 'Aspek Sosial Budaya: Proyek pameran karya seni/kerajinan melibatkan seluruh siswa SD secara aktif, kreatif, dan konkret dalam menghargai keberagaman (5).'
+      },
+      {
+        id: 76, cat: 'TKP',
+        text: 'Anda adalah seorang pengembang aplikasi VR dan AR. Anda mendapat tawaran untuk bekerja di sebuah perusahaan besar yang bergerak di bidang hiburan dan pendidikan. Namun, Anda juga mengetahui bahwa perusahaan tersebut memiliki kebijakan yang ketat dan tidak fleksibel terkait dengan hak cipta dan kreativitas. Apa yang akan Anda lakukan?',
+        options: {
+          A: 'Menerima tawaran tersebut dan bekerja sesuai dengan kebijakan perusahaan, dengan mengorbankan ide dan gagasan Anda yang orisinal.',
+          B: 'Menolak tawaran tersebut dan bekerja secara mandiri atau bersama dengan rekan-rekan Anda yang memiliki visi dan misi yang sama.',
+          C: 'Menerima tawaran tersebut dan bekerja sesuai dengan kebijakan perusahaan, dengan tetap menyimpan ide dan gagasan Anda yang orisinal untuk proyek pribadi.',
+          D: 'Menolak tawaran tersebut dan bekerja di perusahaan lain yang lebih menghargai dan mendukung hak cipta dan kreativitas.',
+          E: 'Menerima tawaran tersebut dan bekerja sesuai dengan kebijakan perusahaan, dengan mencoba menegosiasikan atau mengubah kebijakan tersebut dari dalam.'
+        },
+        weights: { E: 5, C: 4, D: 3, B: 2, A: 1 },
+        explanation: 'Aspek Profesionalisme & Loyalitas: Menerima peluang karier besar sambil tetap mematuhi aturan perusahaan dan mengupayakan perbaikan kebijakan secara konstruktif dari dalam (5).'
+      },
+      {
+        id: 77, cat: 'TKP',
+        text: 'Anda adalah seorang pegawai negeri sipil di sebuah kantor pemerintahan. Anda bertugas untuk melayani masyarakat yang datang ke kantor Anda untuk mengurus berbagai keperluan administrasi. Salah satu masyarakat yang datang ke kantor Anda adalah seorang lansia yang menggunakan kursi roda. Anda ingin memberikan pelayanan yang baik dan ramah kepada lansia tersebut. Sikap atau tindakan apa yang akan Anda lakukan sebagai pegawai negeri sipil?',
+        options: {
+          A: 'Menyapa dan menanyakan keperluan lansia tersebut dengan sopan dan sabar',
+          B: 'Menawarkan bantuan atau fasilitas khusus yang tersedia untuk lansia tersebut, seperti lift, toilet, atau kursi tunggu',
+          C: 'Memberikan informasi atau arahan yang jelas dan mudah dipahami oleh lansia tersebut, seperti formulir, prosedur, atau biaya',
+          D: 'Mengurus atau mempercepat proses administrasi yang dibutuhkan oleh lansia tersebut, seperti pengambilan nomor antrian, pengisian data, atau penyerahan dokumen',
+          E: 'Mengantar atau mengawal lansia tersebut hingga selesai mengurus keperluan administrasinya, seperti membawakan tas, mendorong kursi roda, atau mengecek kelengkapan'
+        },
+        weights: { E: 5, D: 4, B: 3, C: 2, A: 1 },
+        explanation: 'Aspek Pelayanan Publik (Kelompok Rentan): Pendampingan menyeluruh hingga urusan lansia penyandang disabilitas selesai adalah wujud pelayanan prima tertinggi (5).'
+      },
+      {
+        id: 78, cat: 'TKP',
+        text: 'Anda adalah seorang aktivis yang terlibat dalam gerakan anti-terorisme. Anda mendapat informasi bahwa ada seorang teman Anda yang mulai terpapar oleh paham radikal dan berpotensi menjadi teroris. Langkah apa yang akan Anda ambil untuk mencegah hal tersebut?',
+        options: {
+          A: 'Menghubungi teman Anda dan mencoba untuk membujuknya agar meninggalkan paham radikal tersebut',
+          B: 'Mengawasi aktivitas dan komunikasi teman Anda dan melaporkannya ke pihak yang berwenang jika ada hal mencurigakan',
+          C: 'Mengajak teman Anda untuk bergabung dengan organisasi atau komunitas yang memiliki visi dan misi yang positif',
+          D: 'Memberikan bantuan psikologis dan sosial kepada teman Anda agar ia merasa dihargai dan diterima',
+          E: 'Menyediakan sumber-sumber informasi dan referensi yang dapat membantu teman Anda untuk memahami dan mengkritisi paham radikal tersebut'
+        },
+        weights: { B: 5, A: 4, E: 3, C: 2, D: 1 },
+        explanation: 'Standar PKD TNI (Anti-Terorisme): Karena sudah berpotensi mengarah pada aksi terorisme, langkah pengawasan dan pelaporan cepat ke aparat berwenang adalah prioritas keselamatan negara (5).'
+      },
+      {
+        id: 79, cat: 'TKP',
+        text: 'Anda adalah seorang guru di sebuah sekolah. Anda ingin menggunakan media sosial untuk berkomunikasi dengan siswa Anda, serta untuk memberikan materi, tugas, atau evaluasi pembelajaran. Anda ingin memastikan bahwa penggunaan media sosial tidak mengganggu proses belajar mengajar, serta tidak menimbulkan masalah etis atau moral. Apa yang akan Anda lakukan?',
+        options: {
+          A: 'Anda akan membuat akun media sosial khusus untuk keperluan pendidikan, yang terpisah dari akun pribadi Anda, serta mengatur privasi dan pengaturan yang sesuai.',
+          B: 'Anda akan menentukan waktu dan frekuensi penggunaan media sosial yang wajar dan efektif, serta menghindari penggunaan media sosial di luar jam pelajaran atau saat sedang mengajar.',
+          C: 'Anda akan memberikan contoh dan teladan yang baik kepada siswa Anda tentang cara menggunakan media sosial secara bertanggung jawab, sopan, dan bijak, serta menghindari hal-hal yang negatif atau tidak pantas.',
+          D: 'Anda akan mengawasi dan memantau aktivitas media sosial siswa Anda, serta memberikan sanksi atau koreksi yang adil dan proporsional jika ada yang melanggar aturan atau norma yang berlaku.',
+          E: 'Anda akan menghargai dan menghormati hak dan privasi siswa Anda, serta tidak memaksa atau meminta informasi atau konten yang tidak relevan atau tidak perlu dari media sosial mereka.'
+        },
+        weights: { A: 5, B: 4, C: 3, E: 2, D: 1 },
+        explanation: 'Aspek TIK & Profesionalisme: Memisahkan akun profesional/pendidikan dari akun pribadi adalah standar utama tata kelola digital yang etis dan profesional (5).'
+      },
+      {
+        id: 80, cat: 'TKP',
+        text: 'Anda adalah seorang narasumber dalam program pengembangan diri dan pelatihan yang diselenggarakan oleh sebuah organisasi sosial. Anda mengetahui bahwa ada banyak peserta yang memiliki keterampilan dan pengalaman yang beragam. Anda ingin memberikan materi dan ilmu yang bermanfaat dan relevan kepada peserta. Apa yang akan Anda lakukan?',
+        options: {
+          A: 'Anda memberikan materi dan ilmu yang standar dan umum yang dapat diterima dan dipahami oleh semua peserta',
+          B: 'Anda memberikan materi dan ilmu yang spesifik dan khusus yang sesuai dengan keahlian dan keunggulan Anda',
+          C: 'Anda memberikan materi dan ilmu yang teoritis dan konseptual yang dapat memberikan wawasan dan pengetahuan baru kepada peserta',
+          D: 'Anda memberikan materi dan ilmu yang praktis dan aplikatif yang dapat memberikan keterampilan dan solusi kepada peserta',
+          E: 'Anda memberikan materi dan ilmu yang interaktif dan partisipatif yang dapat memberikan kesempatan dan tantangan kepada peserta'
+        },
+        weights: { D: 5, E: 4, A: 3, B: 2, C: 1 },
+        explanation: 'Aspek Pelayanan & Profesionalisme: Materi yang praktis, aplikatif, dan solutif memberikan manfaat nyata bagi peserta dengan latar belakang beragam (5).'
+      },
+      {
+        id: 81, cat: 'TKP',
+        text: 'Rani adalah seorang penari yang berasal dari Bali. Ia sering tampil di berbagai acara budaya baik di dalam maupun luar negeri. Ia ingin memperkenalkan dan melestarikan tari-tari tradisional Bali kepada generasi muda. Salah satu cara yang dapat dilakukan oleh Rani untuk mencapai tujuan tersebut adalah ...',
+        options: {
+          A: 'Mengadakan workshop atau pelatihan tari tradisional Bali bagi anak-anak dan remaja di sekolah-sekolah atau komunitas-komunitas',
+          B: 'Membuat video atau dokumentasi tari tradisional Bali dan mengunggahnya di media sosial atau online',
+          C: 'Mengikuti festival atau kompetisi tari tradisional Bali yang diselenggarakan oleh pemerintah atau lembaga sosial',
+          D: 'Membuat koreografi atau karya tari baru yang menggabungkan unsur-unsur tari tradisional Bali dengan tari modern',
+          E: 'Membentuk kelompok tari tradisional Bali yang terdiri dari teman-teman seprofesi atau sesama penari'
+        },
+        weights: { A: 5, B: 4, D: 3, C: 2, E: 1 },
+        explanation: 'Aspek Sosial Budaya: Regenerasi budaya paling efektif dilakukan melalui pelatihan langsung kepada anak-anak dan remaja (5).'
+      },
+      {
+        id: 82, cat: 'TKP',
+        text: 'Anda adalah seorang pengguna VR dan AR. Anda suka menggunakan VR dan AR untuk bermain game, belajar, atau bersosialisasi dengan orang lain. Namun, Anda juga mengetahui bahwa VR dan AR memiliki dampak negatif bagi kesehatan fisik dan mental Anda jika digunakan secara berlebihan. Apa yang akan Anda lakukan?',
+        options: {
+          A: 'Menggunakan VR dan AR sesuai dengan kebutuhan dan minat Anda, tanpa memperhatikan dampak negatifnya.',
+          B: 'Menggunakan VR dan AR dengan batasan waktu dan frekuensi yang wajar, dan mengimbanginya dengan aktivitas lain yang sehat dan produktif.',
+          C: 'Menggunakan VR dan AR dengan cara yang aman dan bertanggung jawab, dan mengikuti petunjuk dan peringatan yang ada di perangkat dan aplikasi.',
+          D: 'Menggunakan VR dan AR dengan tujuan yang positif dan bermanfaat, dan menghindari konten atau komunitas yang negatif atau berbahaya.',
+          E: 'Menggunakan VR dan AR dengan kritis dan selektif, dan mengevaluasi manfaat dan risiko yang ditimbulkan oleh VR dan AR.'
+        },
+        weights: { B: 5, C: 4, D: 3, E: 2, A: 1 },
+        explanation: 'Aspek TIK & Disiplin Diri: Mengatur batasan waktu dan mengimbangi dengan aktivitas sehat secara langsung menjawab pencegahan penggunaan berlebihan (5).'
+      },
+      {
+        id: 83, cat: 'TKP',
+        text: 'Anda adalah seorang guru di sebuah sekolah inklusif. Anda memiliki seorang siswa, Rani, yang memiliki gangguan pendengaran. Rani adalah seorang siswa yang pintar dan bersemangat, tetapi dia juga mengalami kesulitan dalam berkomunikasi dan belajar di kelas. Anda ingin memberikan dukungan dan motivasi kepada Rani agar dia dapat berkembang dan berprestasi di sekolah. Sikap atau tindakan apa yang akan Anda lakukan sebagai guru?',
+        options: {
+          A: 'Menghormati dan mengakui keunikan dan kelebihan yang dimiliki oleh Rani',
+          B: 'Memberikan Rani alat bantu atau media pembelajaran yang sesuai dengan kebutuhan dan kondisinya, seperti alat bantu dengar, buku teks, atau video',
+          C: 'Mengajarkan Rani bahasa isyarat atau cara berkomunikasi lain yang dapat membantu Rani berinteraksi dengan guru dan teman-temannya',
+          D: 'Memberikan Rani bimbingan atau konseling yang dapat meningkatkan kepercayaan diri dan kesejahteraan psikologis Rani',
+          E: 'Memberikan Rani kesempatan atau tantangan yang dapat mengasah potensi dan minat Rani, seperti lomba, proyek, atau ekstrakurikuler'
+        },
+        weights: { B: 5, C: 4, D: 3, E: 2, A: 1 },
+        explanation: 'Aspek Pelayanan Publik (Pendidikan Inklusif): Menyediakan media pembelajaran yang aksesibel sesuai kebutuhan disabilitas langsung mengatasi hambatan belajar di kelas (5).'
+      },
+      {
+        id: 84, cat: 'TKP',
+        text: 'Anda adalah seorang diplomat Indonesia yang ditugaskan di negara X, yang sedang menghadapi ancaman radikalisme dan terorisme. Anda diminta oleh pemerintah Indonesia untuk menjalin kerjasama internasional dengan negara X dan negara-negara lain dalam memberantas radikalisme. Tindakan anda ...',
+        options: {
+          A: 'Membangun hubungan baik dengan pemerintah dan masyarakat negara X, serta menggalang dukungan dari negara-negara tetangga dan mitra strategis Indonesia.',
+          B: 'Mendorong negara X untuk melakukan reformasi politik dan sosial yang dapat mengurangi ketimpangan dan ketidakadilan yang menjadi pemicu radikalisme.',
+          C: 'Menyediakan bantuan kemanusiaan dan pembangunan bagi korban dan daerah yang terdampak oleh radikalisme dan terorisme.',
+          D: 'Melakukan advokasi dan diplomasi untuk mencegah eskalasi konflik dan meningkatkan kerjasama keamanan antara negara X dan negara-negara lain.',
+          E: 'Mengirim pasukan perdamaian dan pengamat militer Indonesia untuk membantu menjaga stabilitas dan keamanan di negara X.'
+        },
+        weights: { D: 5, A: 4, C: 3, B: 2, E: 1 },
+        explanation: 'Aspek Anti-Radikalisme & Tugas Diplomat: Sebagai diplomat (bukan pengambil keputusan pengiriman pasukan), melakukan diplomasi aktif untuk kerja sama keamanan regional adalah tugas utama (5).'
+      },
+      {
+        id: 85, cat: 'TKP',
+        text: 'Anda adalah seorang manajer di sebuah perusahaan multinasional yang memiliki karyawan dari berbagai latar belakang, budaya, dan agama. Anda ingin menciptakan dan memelihara budaya kerja yang positif dan inklusif, di mana semua karyawan merasa dihargai, dihormati, dan diterima. Apa yang akan Anda lakukan?',
+        options: {
+          A: 'Mengadakan sesi orientasi dan pelatihan untuk karyawan baru dan lama tentang nilai-nilai, visi, misi, dan tujuan perusahaan, serta mengenalkan kebijakan dan praktik yang mendukung keragaman dan inklusi di tempat kerja.',
+          B: 'Mengadakan acara atau kegiatan yang mempromosikan interaksi dan kolaborasi antara karyawan dari berbagai departemen, tim, atau unit kerja, serta memberikan kesempatan untuk saling berbagi pengalaman, pengetahuan, dan ide.',
+          C: 'Mengadakan survei atau wawancara secara berkala untuk mengetahui tingkat kepuasan, keterlibatan, dan loyalitas karyawan terhadap perusahaan, serta menangani masalah, keluhan, atau konflik yang muncul dengan cepat dan adil.',
+          D: 'Mengadakan penghargaan atau insentif untuk karyawan yang menunjukkan kinerja, perilaku, atau sikap yang sesuai dengan nilai-nilai perusahaan, serta memberikan umpan balik yang konstruktif dan motivasional untuk karyawan yang membutuhkan perbaikan.',
+          E: 'Mengadakan diskusi atau dialog terbuka dengan karyawan tentang topik-topik yang berkaitan dengan keragaman dan inklusi, seperti hak asasi manusia, diskriminasi, stereotip, atau prasangka, serta mendengarkan dan menghargai pendapat atau pandangan yang berbeda.'
+        },
+        weights: { A: 5, B: 4, E: 3, C: 2, D: 1 },
+        explanation: 'Aspek Sosial Budaya & Manajerial: Menanamkan kebijakan inklusi sejak orientasi dan pelatihan sistematis membangun fondasi budaya kerja yang kokoh (5).'
+      },
+      {
+        id: 86, cat: 'TKP',
+        text: 'Anda adalah seorang HRD di sebuah perusahaan swasta yang sedang mencari kandidat untuk posisi manajer pemasaran. Anda telah menerima beberapa lamaran dari berbagai sumber, baik online maupun offline. Anda ingin memilih kandidat yang memiliki kualifikasi, pengalaman, dan kompetensi yang sesuai dengan kebutuhan perusahaan. Selain itu, Anda juga ingin memperluas jaringan jejaring kerja Anda dengan kandidat-kandidat tersebut, baik yang lolos maupun yang tidak lolos seleksi. Apa yang akan Anda lakukan?',
+        options: {
+          A: 'Menghubungi semua kandidat secara personal dan memberikan feedback tentang hasil seleksi, serta menjalin hubungan profesional dengan mereka.',
+          B: 'Mengirimkan email blast kepada semua kandidat dan memberitahu mereka apakah mereka lolos atau tidak, tanpa memberikan alasan atau saran.',
+          C: 'Mengundang semua kandidat yang lolos ke tahap wawancara dan memberikan kesempatan kepada mereka untuk bertanya dan berdiskusi tentang posisi yang dilamar, serta mengajak mereka untuk bergabung dengan grup LinkedIn perusahaan.',
+          D: 'Mengabaikan semua kandidat yang tidak lolos dan hanya fokus pada kandidat yang lolos, serta memberikan mereka tawaran yang menarik dan kompetitif.',
+          E: 'Membuat survey online untuk semua kandidat dan meminta mereka untuk memberikan masukan dan saran tentang proses rekrutmen dan seleksi, serta menawarkan mereka untuk berlangganan newsletter perusahaan.'
+        },
+        weights: { A: 5, C: 4, E: 3, B: 2, D: 1 },
+        explanation: 'Aspek Jejaring Kerja: Memberikan umpan balik secara personal dan menjaga relasi baik dengan seluruh kandidat (lolos maupun tidak) membangun jejaring profesional berkualitas (5).'
+      },
+      {
+        id: 87, cat: 'TKP',
+        text: 'Rudi adalah seorang seniman lukis yang berasal dari Yogyakarta. Ia memiliki gaya lukisan yang unik dan khas. Ia ingin mengembangkan bakat dan potensinya sebagai seniman lukis. Salah satu cara yang dapat dilakukan oleh Rudi untuk mencapai tujuan tersebut adalah ...',
+        options: {
+          A: 'Mengikuti kursus atau bimbingan lukis yang diselenggarakan oleh seniman-seniman terkenal atau berpengalaman',
+          B: 'Mengadakan pameran atau ekshibisi lukisan di galeri-galeri seni atau tempat-tempat umum yang banyak dikunjungi orang',
+          C: 'Mengadopsi atau meniru gaya lukisan dari seniman-seniman terkenal atau yang sedang tren di kalangan masyarakat',
+          D: 'Membaca buku-buku atau jurnal-jurnal tentang seni lukis dan mengikuti perkembangan dan inovasi di bidang seni lukis',
+          E: 'Menciptakan atau mengeksplorasi gaya lukisan baru yang mengandung unsur-unsur budaya lokal atau nasional'
+        },
+        weights: { E: 5, B: 4, A: 3, D: 2, C: 1 },
+        explanation: 'Aspek Sosial Budaya & Inovasi: Mengeksplorasi karya yang memadukan potensi khas dengan unsur budaya lokal/nasional memberikan nilai tambah tertinggi (5).'
+      },
+      {
+        id: 88, cat: 'TKP',
+        text: 'Anda adalah seorang pengusaha muda yang memiliki usaha di bidang pertanian. Anda ingin memanfaatkan teknologi informasi dan komunikasi (TIK) untuk meningkatkan produktivitas dan kualitas hasil panen Anda. Anda mengetahui bahwa ada banyak perangkat dan aplikasi yang terhubung dengan Internet of Things (IoT) yang dapat membantu Anda dalam mengelola lahan, tanaman, hama, irigasi, pupuk, dan lain-lain. Anda ingin memilih perangkat dan aplikasi yang paling sesuai dengan kebutuhan dan kemampuan Anda. Apa yang akan Anda lakukan?',
+        options: {
+          A: 'Mencari informasi dan referensi tentang berbagai perangkat dan aplikasi IoT yang tersedia di pasaran, baik melalui internet, media sosial, atau rekan-rekan pengusaha.',
+          B: 'Membandingkan kelebihan dan kekurangan dari masing-masing perangkat dan aplikasi IoT, baik dari segi harga, kualitas, fitur, kompatibilitas, atau garansi.',
+          C: 'Memilih perangkat dan aplikasi IoT yang paling cocok dengan jenis, skala, dan lokasi usaha Anda, serta memenuhi standar keamanan dan kenyamanan yang ditetapkan.',
+          D: 'Membeli atau menyewa perangkat dan aplikasi IoT yang dipilih, mengikuti proses instalasi dan pengaturan yang diperlukan, dan membayar biaya yang ditentukan.',
+          E: 'Menggunakan dan memantau perangkat dan aplikasi IoT yang dipilih, dengan melakukan evaluasi dan penyesuaian secara berkala, serta memanfaatkan data dan informasi yang dihasilkan.'
+        },
+        weights: { C: 5, B: 4, E: 3, A: 2, D: 1 },
+        explanation: 'Aspek TIK: Fokus soal adalah "ingin memilih perangkat dan aplikasi yang paling sesuai", maka menentukan pilihan yang cocok dengan skala usaha serta standar keamanan adalah jawaban inti (5).'
+      },
+      {
+        id: 89, cat: 'TKP',
+        text: 'Sebagai seorang taruna baru di kampus Politeknik Imigrasi, kamu memiliki teman satu kelas yang berasal dari suku yang berbeda denganmu. Ketika kamu bertemu dengan temanmu itu, kamu ...',
+        options: {
+          A: 'Memutuskan untuk tidak bergaul dengan temanmu karena takut ada perbedaan pandangan atau adat yang berbeda.',
+          B: 'Mencoba untuk memaksa temanmu untuk mengikuti adat istiadat atau pandangan yang sama denganmu.',
+          C: 'Memilih untuk mengabaikan keberadaan temanmu dan fokus pada belajar sendiri.',
+          D: 'Mencoba untuk mendekati temanmu dan membuka diri untuk belajar tentang adat istiadat, pandangan, dan nilai-nilai yang dianutnya.',
+          E: 'Membicarakan temanmu di belakang dan menjelekkan kelompok etnis atau budaya yang berbeda denganmu.'
+        },
+        weights: { D: 5, C: 4, A: 3, B: 2, E: 1 },
+        explanation: 'Standar PKD TNI / Kedinasan (Jiwa Korsa & Bhinneka Tunggal Ika): Keterbukaan diri dan semangat kebersamaan lintas suku membangun solidaritas korps yang kokoh (5).'
+      },
+      {
+        id: 90, cat: 'TKP',
+        text: 'Anda adalah seorang pemuda yang aktif di organisasi kepemudaan di desa Anda. Suatu hari, Anda mendengar bahwa ada sekelompok orang yang mengajak beberapa anggota organisasi Anda untuk bergabung dengan gerakan radikal yang bertentangan dengan nilai-nilai Pancasila. Anda merasa khawatir dan ingin mencegah hal itu terjadi. Apa yang akan Anda lakukan?',
+        options: {
+          A: 'Anda langsung melaporkan hal ini kepada aparat keamanan setempat dan meminta mereka untuk menangkap orang-orang yang terlibat dalam gerakan radikal tersebut.',
+          B: 'Anda mengadakan pertemuan dengan anggota organisasi Anda dan memberikan penjelasan tentang bahaya radikalisme serta pentingnya menjaga persatuan dan kesatuan bangsa.',
+          C: 'Anda mencari tahu lebih banyak tentang latar belakang dan motif orang-orang yang mengajak anggota organisasi Anda untuk bergabung dengan gerakan radikal tersebut, dan mencoba untuk berdialog dengan mereka secara damai.',
+          D: 'Anda mengajak anggota organisasi Anda untuk melakukan kegiatan positif yang bermanfaat bagi masyarakat, seperti mengajar anak-anak, membersihkan lingkungan, atau mengadakan bakti sosial.',
+          E: 'Anda menghubungi tokoh-tokoh agama, adat, dan masyarakat di desa Anda dan meminta mereka untuk memberikan bimbingan dan nasihat kepada anggota organisasi Anda yang terpengaruh oleh gerakan radikal tersebut.'
+        },
+        weights: { B: 5, E: 4, D: 3, A: 2, C: 1 },
+        explanation: 'Aspek Anti-Radikalisme: Sebagai pengurus aktif organisasi pemuda, membentengi anggota secara langsung melalui pembinaan ideologi Pancasila adalah langkah preventif utama (5), didukung kolaborasi tokoh masyarakat (4).'
+      },
+      {
+        id: 91, cat: 'TKP',
+        text: 'Rudi adalah seorang manajer proyek di sebuah perusahaan konstruksi. Ia sedang mengelola proyek pembangunan jembatan yang memiliki deadline dan anggaran yang ketat. Ia menghadapi beberapa masalah dan kendala yang mengancam kelancaran dan kualitas proyek. Sebagai seorang manajer proyek, sikap apa yang paling penting ia tunjukkan dalam menyelesaikan masalah dan mengambil keputusan?',
+        options: {
+          A: 'Mengidentifikasi dan menganalisis masalah dan dampaknya',
+          B: 'Berdiskusi dan berkonsultasi dengan tim dan stakeholder',
+          C: 'Mengevaluasi alternatif dan solusi yang ada',
+          D: 'Menerapkan keputusan dan tindakan yang terbaik',
+          E: 'Menghadapi perubahan dan tantangan yang muncul'
+        },
+        weights: { D: 5, A: 4, C: 3, B: 2, E: 1 },
+        explanation: 'Standar PKD TNI (Ketegasan & Profesionalisme): Dalam proyek dengan tenggat waktu ketat, ketegasan menerapkan keputusan dan tindakan terbaik secara nyata menentukan keberhasilan misi (5).'
+      },
+      {
+        id: 92, cat: 'TKP',
+        text: 'Anda adalah seorang desainer grafis yang ingin mengembangkan keterampilan dan jaringan Anda. Anda mendapat undangan untuk menghadiri acara komunitas dan pertemuan industri yang diadakan oleh asosiasi desainer grafis nasional. Di acara tersebut, Anda berkesempatan untuk bertemu dan berinteraksi dengan orang-orang dalam bidang yang sama, baik dari dalam maupun luar negeri. Anda ingin memanfaatkan kesempatan ini sebaik-baiknya. Apa yang akan Anda lakukan?',
+        options: {
+          A: 'Anda mempersiapkan portofolio dan kartu nama Anda dengan baik, dan membawanya ke acara tersebut. Anda aktif mengajukan pertanyaan dan memberikan komentar saat ada presentasi atau diskusi. Anda juga berusaha mengenali dan mendekati orang-orang yang memiliki minat atau proyek yang sama dengan Anda, dan bertukar kontak dengan mereka.',
+          B: 'Anda hanya membawa diri Anda sendiri ke acara tersebut, tanpa membawa apapun. Anda menganggap acara tersebut sebagai kesempatan untuk bersantai dan bersenang-senang.',
+          C: 'Anda membawa laptop dan kamera Anda ke acara tersebut, dan berencana untuk membuat dokumentasi dan laporan tentang acara tersebut.',
+          D: 'Anda membawa beberapa karya Anda yang belum selesai ke acara tersebut, dan berharap untuk mendapatkan masukan atau saran dari orang-orang yang lebih berpengalaman.',
+          E: 'Anda tidak membawa apa-apa ke acara tersebut, kecuali sikap penasaran dan antusias Anda.'
+        },
+        weights: { A: 5, D: 4, E: 3, C: 2, B: 1 },
+        explanation: 'Aspek Jejaring Kerja: Kesiapan profesional (portofolio & kartu nama) disertai partisipasi aktif dan pertukaran kontak merupakan praktik terbaik networking (5).'
+      },
+      {
+        id: 93, cat: 'TKP',
+        text: 'Anda adalah seorang pemimpin agama di sebuah desa yang memiliki penduduk yang beragam. Anda ingin menjaga kerukunan dan kedamaian antara umat beragama di desa Anda. Anda mendengar bahwa ada sekelompok orang yang ingin mengadakan aksi protes terhadap keberadaan rumah ibadah dari agama lain di desa Anda. Sikap atau tindakan apa yang akan Anda lakukan?',
+        options: {
+          A: 'Mengajak sekelompok orang tersebut untuk berdialog secara santun dan damai',
+          B: 'Mengingatkan sekelompok orang tersebut tentang ajaran agama Anda yang menghargai kebebasan beragama',
+          C: 'Menyampaikan pesan-pesan yang menyejukkan dan menenangkan kepada umat beragama lain di desa Anda',
+          D: 'Mengkoordinasikan dengan tokoh-tokoh agama lain untuk mencari solusi bersama yang dapat diterima oleh semua pihak',
+          E: 'Melapor kepada pihak berwenang jika sekelompok orang tersebut melakukan tindakan yang melanggar hukum atau mengganggu ketertiban'
+        },
+        weights: { D: 5, A: 4, B: 3, C: 2, E: 1 },
+        explanation: 'Aspek Sosial Budaya & Anti-Radikalisme: Sebagai tokoh agama, mengoordinasikan lintas tokoh agama (FKUB/musyawarah desa) menciptakan solusi kolektif yang meredam konflik akar rumput (5).'
+      },
+      {
+        id: 94, cat: 'TKP',
+        text: 'Rani adalah seorang guru di sebuah sekolah dasar di desa. Ia ingin memanfaatkan teknologi informasi dan komunikasi (TIK) untuk meningkatkan kualitas pembelajaran di sekolahnya. Namun, ia menghadapi beberapa kendala, seperti keterbatasan sumber daya, infrastruktur, dan akses internet. Apa yang sebaiknya Rani lakukan?',
+        options: {
+          A: 'Membeli perangkat TIK yang sesuai dengan kebutuhan dan anggaran sekolah, seperti laptop, proyektor, atau tablet',
+          B: 'Mengajukan proposal atau permohonan bantuan kepada pemerintah, swasta, atau lembaga donor untuk mendapatkan dukungan TIK',
+          C: 'Mengikuti pelatihan atau kursus online yang membekali dirinya dengan keterampilan dan pengetahuan tentang penggunaan TIK',
+          D: 'Mencari dan memanfaatkan sumber belajar online yang relevan, menarik, dan sesuai dengan kurikulum sekolah',
+          E: 'Membangun jejaring dan kerjasama dengan sekolah-sekolah lain yang sudah lebih maju dalam penerapan TIK'
+        },
+        weights: { B: 5, E: 4, A: 3, D: 2, C: 1 },
+        explanation: 'Aspek TIK & Jejaring Kerja: Ketika kendala utamanya adalah keterbatasan infrastruktur dan akses internet di desa, mengajukan dukungan resmi ke pemerintah/mitra adalah solusi struktural utama (5).'
+      },
+      {
+        id: 95, cat: 'TKP',
+        text: 'Anda adalah seorang kepala sekolah di sebuah SMP negeri yang memiliki banyak siswa berprestasi. Anda mendapat tawaran dari sebuah perusahaan swasta untuk memberikan beasiswa kepada siswa-siswa berprestasi tersebut. Namun, perusahaan tersebut juga meminta Anda untuk memberikan data pribadi siswa, seperti nama, alamat, nomor telepon, dan email. Apa yang akan Anda lakukan?',
+        options: {
+          A: 'Menerima tawaran beasiswa dan memberikan data pribadi siswa tanpa persetujuan mereka atau orang tua mereka.',
+          B: 'Menolak tawaran beasiswa dan mencari sumber dana lain untuk memberikan bantuan kepada siswa berprestasi.',
+          C: 'Menerima tawaran beasiswa, tetapi hanya memberikan data pribadi siswa yang sudah memberikan persetujuan tertulis dari mereka atau orang tua mereka.',
+          D: 'Menerima tawaran beasiswa, tetapi memberikan data pribadi siswa yang palsu atau tidak lengkap untuk melindungi privasi mereka.',
+          E: 'Menerima tawaran beasiswa, tetapi meminta perusahaan tersebut untuk tidak menggunakan data pribadi siswa untuk kepentingan lain selain beasiswa.'
+        },
+        weights: { C: 5, E: 4, B: 3, D: 2, A: 1 },
+        explanation: 'Aspek Profesionalisme & Perlindungan Data Pribadi: Sesuai UU Perlindungan Data Pribadi, penyerahan data anak wajib berdasarkan persetujuan tertulis orang tua/wali (5).'
+      },
+      {
+        id: 96, cat: 'TKP',
+        text: 'Anda adalah seorang aktivis sosial yang peduli dengan isu anti radikalisme. Anda ingin mengajak masyarakat sekitar Anda untuk lebih sadar dan kritis terhadap paham-paham yang bertentangan dengan Pancasila. Apa yang akan Anda lakukan?',
+        options: {
+          A: 'Mengadakan seminar atau workshop yang mengundang narasumber ahli',
+          B: 'Membuat media sosial atau blog yang menyajikan informasi dan fakta',
+          C: 'Membangun jejaring kerjasama dengan organisasi-organisasi yang sevisi',
+          D: 'Melakukan advokasi atau kampanye di tempat-tempat umum',
+          E: 'Menyelenggarakan kegiatan sosial atau budaya yang menunjukkan keberagaman'
+        },
+        weights: { E: 5, A: 4, C: 3, D: 2, B: 1 },
+        explanation: 'Aspek Anti-Radikalisme & Sosial Budaya: Kegiatan sosial budaya yang mempraktikkan keberagaman secara langsung mudah diterima masyarakat luas dan memperkuat kohesi sosial (5).'
+      },
+      {
+        id: 97, cat: 'TKP',
+        text: 'Anda adalah seorang guru matematika di sebuah SMA. Anda ingin membangun dan memelihara reputasi yang baik dalam profesi Anda, baik di kalangan siswa, orang tua, rekan guru, maupun masyarakat. Anda berharap reputasi Anda dapat meningkatkan kualitas pembelajaran dan kesejahteraan Anda. Apa yang akan Anda lakukan?',
+        options: {
+          A: 'Mengajarkan materi matematika dengan cara yang menarik, mudah dipahami, dan sesuai dengan kurikulum, serta memberikan evaluasi dan umpan balik yang objektif dan konstruktif kepada siswa.',
+          B: 'Membuat dan mengikuti rencana pengembangan profesional Anda, serta mengikuti berbagai kegiatan yang dapat meningkatkan kompetensi dan keterampilan Anda, seperti pelatihan, seminar, atau sertifikasi.',
+          C: 'Menjalin komunikasi yang baik dan efektif dengan orang tua siswa, dan memberikan informasi yang jelas dan akurat tentang perkembangan dan prestasi siswa, serta masalah atau solusi yang ada.',
+          D: 'Berkolaborasi dan berbagi pengalaman dengan rekan guru, baik yang sebidang maupun yang berbeda, dan memberikan dukungan dan bantuan yang diperlukan, serta menghargai kontribusi dan prestasi mereka.',
+          E: 'Menjadi teladan dan inspirasi bagi siswa, orang tua, rekan guru, dan masyarakat, dengan menunjukkan sikap, perilaku, dan etika yang baik, serta berpartisipasi dalam kegiatan sosial yang bermanfaat.'
+        },
+        weights: { E: 5, A: 4, B: 3, C: 2, D: 1 },
+        explanation: 'Standar PKD TNI (Keteladanan & Integritas): Keteladanan sikap, etika, dan kontribusi menyeluruh kepada seluruh elemen (siswa, orang tua, rekan, dan masyarakat) membangun reputasi tertinggi (5).'
+      },
+      {
+        id: 98, cat: 'TKP',
+        text: 'Anda adalah seorang mahasiswa baru di sebuah universitas ternama. Anda ingin membangun hubungan baik dengan dosen dan profesor di institusi Anda untuk memperluas jejaring kerja. Salah satu cara yang Anda lakukan adalah mengikuti seminar atau workshop yang diselenggarakan oleh fakultas atau jurusan Anda. Pada suatu hari, Anda mendapat informasi bahwa ada sebuah seminar yang akan dihadiri oleh seorang profesor terkenal dari luar negeri. Anda sangat tertarik untuk mengikuti seminar tersebut, tetapi Anda tidak memiliki tiket masuk. Anda tahu bahwa tiket masuk sudah habis terjual dan hanya ada beberapa orang yang memiliki tiket cadangan. Apa yang akan Anda lakukan?',
+        options: {
+          A: 'Anda mencari tahu siapa saja yang memiliki tiket cadangan dan mencoba meminta atau membeli tiket dari mereka.',
+          B: 'Anda menghubungi panitia seminar dan meminta izin untuk masuk tanpa tiket dengan alasan Anda adalah mahasiswa baru yang ingin belajar dari profesor terkenal tersebut.',
+          C: 'Anda mencari tahu apakah ada teman atau kenalan Anda yang akan mengikuti seminar tersebut dan meminta untuk menemani mereka masuk dengan berpura-pura sebagai pasangan atau keluarga mereka.',
+          D: 'Anda menunggu di depan pintu masuk seminar dan berharap ada orang yang tidak jadi datang atau mau memberikan tiketnya kepada Anda.',
+          E: 'Anda tidak mengikuti seminar tersebut dan mencari informasi tentang materi yang disampaikan oleh profesor terkenal tersebut dari sumber lain, seperti internet, buku, atau rekaman video.'
+        },
+        weights: { A: 5, E: 4, D: 3, B: 2, C: 1 },
+        explanation: 'Standar PKD TNI (Disiplin Aturan & Proaktif): Berusaha memperoleh tiket cadangan secara sah (5) atau mempelajari materi melalui sumber lain tanpa melanggar aturan (4); menyelinap/berpura-pura mendapat nilai terendah (1).'
+      },
+      {
+        id: 99, cat: 'TKP',
+        text: 'Anda adalah seorang pegawai di sebuah perusahaan multinasional yang memiliki karyawan dari berbagai agama. Anda ingin menunjukkan sikap toleran dan profesional dalam bekerja dengan rekan-rekan Anda. Anda diminta untuk menghadiri rapat penting yang bertepatan dengan waktu ibadah Anda. Sikap atau tindakan apa yang akan Anda lakukan?',
+        options: {
+          A: 'Meminta izin kepada atasan Anda untuk tidak menghadiri rapat tersebut dan menjelaskan alasan Anda',
+          B: 'Menghadiri rapat tersebut dengan membawa perlengkapan ibadah Anda dan meminta maaf jika harus meninggalkan rapat sebentar',
+          C: 'Menghadiri rapat tersebut dengan mengatur ulang jadwal ibadah Anda dan menginformasikan hal tersebut kepada keluarga atau teman Anda',
+          D: 'Menghadiri rapat tersebut dengan mengikuti ibadah secara online atau melalui telepon jika memungkinkan',
+          E: 'Menghadiri rapat tersebut dengan mengutamakan tugas dan tanggung jawab Anda sebagai pegawai dan menunda ibadah Anda untuk sementara'
+        },
+        weights: { B: 5, E: 4, C: 3, A: 2, D: 1 },
+        explanation: 'Aspek Profesionalisme & Toleransi: Tetap hadir dalam rapat penting sambil meminta izin sebentar secara santun untuk menunaikan kewajiban ibadah menjaga keseimbangan tugas dan keyakinan (5).'
+      },
+      {
+        id: 100, cat: 'TKP',
+        text: 'Rudi adalah seorang petani yang tinggal di daerah pedesaan. Ia ingin memanfaatkan teknologi informasi dan komunikasi (TIK) untuk meningkatkan produktivitas dan kesejahteraan usahanya. Namun, ia merasa kurang percaya diri dan terampil dalam menggunakan TIK. Apa yang sebaiknya Rudi lakukan?',
+        options: {
+          A: 'Membeli perangkat TIK yang mudah digunakan dan terjangkau, seperti ponsel pintar, modem, atau kamera',
+          B: 'Mengikuti program atau kegiatan yang diselenggarakan oleh pemerintah, swasta, atau lembaga sosial yang memberikan bimbingan atau fasilitas TIK',
+          C: 'Mencari dan mengakses informasi online yang bermanfaat, seperti harga pasar, cuaca, atau teknik bertani',
+          D: 'Menggunakan media sosial atau aplikasi online untuk berkomunikasi, berpromosi, atau bertransaksi dengan pelanggan atau mitra usaha',
+          E: 'Bergabung dengan komunitas atau forum online yang terkait dengan bidang pertanian atau usaha kecil menengah'
+        },
+        weights: { B: 5, E: 4, C: 3, D: 2, A: 1 },
+        explanation: 'Aspek TIK: Bagi pemula yang belum terampil, mengikuti program pendampingan/pelatihan TIK memberikan fondasi keterampilan yang terarah (5).'
+      },
+      {
+        id: 101, cat: 'TKP',
+        text: 'Anda adalah seorang camat di sebuah kecamatan yang sedang mengurus perizinan usaha bagi masyarakat. Anda mendapat laporan bahwa ada beberapa oknum pegawai yang meminta uang suap atau pungutan liar kepada pemohon izin usaha. Anda juga mengetahui bahwa ada beberapa pemohon izin usaha yang bersedia membayar suap atau pungutan liar tersebut. Apa yang akan Anda lakukan?',
+        options: {
+          A: 'Mengabaikan laporan tersebut dan membiarkan praktik suap atau pungutan liar berlangsung.',
+          B: 'Menindak tegas oknum pegawai yang terlibat suap atau pungutan liar dan memberikan sanksi sesuai aturan.',
+          C: 'Menindak tegas oknum pegawai dan pemohon izin usaha yang terlibat suap atau pungutan liar dan memberikan sanksi sesuai aturan.',
+          D: 'Menyelidiki laporan tersebut dan mencari bukti-bukti yang kuat sebelum menindak tegas oknum pegawai dan pemohon izin usaha yang terlibat suap atau pungutan liar.',
+          E: 'Mengedukasi oknum pegawai dan pemohon izin usaha tentang dampak negatif suap atau pungutan liar dan memberikan insentif bagi mereka yang tidak terlibat suap atau pungutan liar.'
+        },
+        weights: { D: 5, C: 4, B: 3, E: 2, A: 1 },
+        explanation: 'Standar PKD TNI (Penegakan Hukum & Profesionalisme): Melakukan investigasi dan mengumpulkan bukti kuat terlebih dahulu sebelum menjatuhkan sanksi tegas sesuai aturan menjamin keadilan dan kepastian hukum (5).'
+      },
+      {
+        id: 102, cat: 'TKP',
+        text: 'Andi adalah seorang guru di sebuah sekolah dasar di daerah terpencil. Ia sering mendengar berita tentang aksi terorisme dan radikalisme yang mengancam keutuhan bangsa. Ia ingin mengajarkan murid-muridnya untuk mencintai tanah air dan menghargai keberagaman. Sikap atau tindakan apa yang paling tepat dilakukan oleh Andi?',
+        options: {
+          A: 'Mengadakan lomba baca puisi bertema nasionalisme dan kebhinekaan',
+          B: 'Mengajak murid-muridnya untuk mengikuti upacara bendera setiap Senin',
+          C: 'Menyelenggarakan kunjungan ke tempat-tempat bersejarah yang berkaitan dengan perjuangan bangsa',
+          D: 'Memberikan materi pelajaran yang menekankan nilai-nilai Pancasila dan UUD 1945',
+          E: 'Menyampaikan pesan-pesan positif tentang Indonesia melalui media sosial'
+        },
+        weights: { D: 5, B: 4, C: 3, A: 2, E: 1 },
+        explanation: 'Aspek Anti-Radikalisme: Menanamkan nilai-nilai Pancasila dan UUD 1945 dalam pembelajaran sehari-hari adalah benteng ideologis paling mendasar bagi siswa SD (5).'
+      },
+      {
+        id: 103, cat: 'TKP',
+        text: 'Anda adalah seorang pegawai bank yang ditugaskan untuk memberikan presentasi tentang produk dan layanan bank Anda kepada calon nasabah. Anda ingin mengembangkan keterampilan presentasi dan komunikasi publik Anda agar dapat memberikan presentasi yang menarik, meyakinkan, dan profesional. Apa yang akan Anda lakukan?',
+        options: {
+          A: 'Anda mempersiapkan materi presentasi Anda dengan baik, dan memastikan bahwa Anda menguasai isi, struktur, dan tujuan presentasi Anda, serta menyesuaikannya dengan kebutuhan dan karakteristik audiens Anda.',
+          B: 'Anda melatih kemampuan presentasi Anda dengan berlatih di depan cermin, rekaman video, atau teman, dan meminta feedback atau saran untuk memperbaiki gaya, intonasi, bahasa tubuh, dan kontak mata Anda.',
+          C: 'Anda menggunakan alat bantu presentasi yang sesuai, seperti slide, grafik, gambar, atau video, dan memastikan bahwa mereka relevan, jelas, dan menarik, serta tidak mengganggu atau mengalihkan perhatian audiens Anda.',
+          D: 'Anda mengantisipasi pertanyaan, kritik, atau tanggapan yang mungkin muncul dari audiens Anda, dan mempersiapkan jawaban atau argumen yang logis, faktual, dan sopan, serta menghindari konflik atau debat yang tidak produktif.',
+          E: 'Anda menunjukkan sikap positif, percaya diri, dan antusias saat presentasi, dan mengajak audiens untuk berinteraksi, berpartisipasi, atau bertanya, serta memberikan apresiasi dan terima kasih kepada mereka.'
+        },
+        weights: { A: 5, E: 4, B: 3, D: 2, C: 1 },
+        explanation: 'Aspek Pelayanan Publik & Profesionalisme: Penguasaan substansi materi yang disesuaikan dengan kebutuhan audiens adalah kunci utama komunikasi yang meyakinkan (5).'
+      },
+      {
+        id: 104, cat: 'TKP',
+        text: 'Anda adalah seorang mahasiswa yang sedang menyelesaikan skripsi Anda. Anda memiliki dua dosen pembimbing, yaitu dosen pembimbing utama dan dosen pembimbing pendamping. Anda merasa bahwa dosen pembimbing utama Anda kurang memberikan bimbingan dan masukan yang memadai untuk skripsi Anda. Anda sering kesulitan untuk menghubungi atau bertemu dengan dosen pembimbing utama Anda. Anda merasa bahwa dosen pembimbing pendamping Anda lebih peduli dan kompeten dalam membantu Anda menyelesaikan skripsi Anda. Anda ingin membangun hubungan baik dengan kedua dosen pembimbing Anda, tetapi Anda juga tidak ingin menyinggung atau mengecewakan salah satu dari mereka. Apa yang akan Anda lakukan?',
+        options: {
+          A: 'Anda tetap menghormati dan mengikuti saran dari dosen pembimbing utama Anda, tetapi Anda juga lebih sering berkonsultasi dan berdiskusi dengan dosen pembimbing pendamping Anda.',
+          B: 'Anda mengajukan permohonan untuk mengganti dosen pembimbing utama Anda dengan dosen pembimbing pendamping Anda dengan alasan Anda merasa lebih cocok dan nyaman dengan dosen pembimbing pendamping Anda.',
+          C: 'Anda mengabaikan dosen pembimbing utama Anda dan hanya fokus pada dosen pembimbing pendamping Anda, karena Anda merasa bahwa dosen pembimbing utama Anda tidak peduli dan tidak kompeten dalam membimbing Anda.',
+          D: 'Anda mengadukan dosen pembimbing utama Anda ke pihak fakultas atau jurusan dengan alasan Anda merasa tidak mendapat bimbingan dan masukan yang memadai untuk skripsi Anda.',
+          E: 'Anda mencoba berkomunikasi dan berkoordinasi dengan baik dengan kedua dosen pembimbing Anda, dan menyampaikan kebutuhan dan harapan Anda secara jelas dan sopan.'
+        },
+        weights: { E: 5, A: 4, B: 3, D: 2, C: 1 },
+        explanation: 'Standar PKD TNI (Hierarki & Komunikasi Santun): Menjaga komunikasi dan koordinasi yang jelas serta sopan kepada kedua atasan/pembimbing menghormati hierarki tanpa mengorbankan progres tugas (5).'
+      },
+      {
+        id: 105, cat: 'TKP',
+        text: 'Anda adalah seorang siswa di sebuah sekolah yang menerapkan sistem zonasi. Anda harus bersekolah di sekolah yang mayoritas siswanya berbeda agama dengan Anda. Anda ingin beradaptasi dengan lingkungan sekolah Anda tanpa kehilangan identitas Anda. Sikap atau tindakan apa yang akan Anda lakukan?',
+        options: {
+          A: 'Mempelajari dan menghormati adat istiadat dan tradisi yang berkaitan dengan agama mayoritas di sekolah Anda',
+          B: 'Membuat teman dan bergaul dengan siswa-siswa yang berbeda agama dengan Anda dan saling berbagi pengalaman',
+          C: 'Mengikuti kegiatan-kegiatan yang bersifat lintas agama yang diselenggarakan oleh sekolah Anda',
+          D: 'Menjaga kesehatan dan kesejahteraan Anda dengan melakukan ibadah sesuai dengan keyakinan Anda',
+          E: 'Menunjukkan prestasi dan kreativitas Anda dalam bidang akademik maupun non-akademik di sekolah Anda'
+        },
+        weights: { B: 5, A: 4, D: 3, C: 2, E: 1 },
+        explanation: 'Aspek Sosial Budaya: Membangun pertemanan lintas agama dan saling berbagi pengalaman secara alami menciptakan adaptasi sosial yang harmonis (5).'
+      },
+      {
+        id: 106, cat: 'TKP',
+        text: 'Anda adalah seorang relawan yang terlibat dalam penanggulangan bencana alam yang terjadi di daerah Anda. Anda ingin memanfaatkan TIK untuk membantu proses mitigasi bencana alam tersebut. Anda ingin memastikan bahwa Anda dapat berkomunikasi, berkoordinasi, dan berbagi informasi dengan efektif dan efisien. Tindakan apa yang akan Anda lakukan?',
+        options: {
+          A: 'Membawa dan mengisi perangkat TIK yang Anda miliki, seperti ponsel, laptop, atau power bank',
+          B: 'Menggunakan dan memilih aplikasi atau platform TIK yang sesuai dengan kebutuhan dan situasi Anda, seperti WhatsApp, Telegram, atau Google Maps',
+          C: 'Mengikuti dan mematuhi protokol atau pedoman yang telah ditetapkan oleh pihak berwenang atau organisasi terkait dalam penggunaan TIK',
+          D: 'Menjaga dan melindungi data atau informasi yang sensitif atau rahasia yang terkait dengan bencana alam tersebut',
+          E: 'Memberikan dan menerima laporan atau pembaruan yang akurat dan terpercaya tentang kondisi atau perkembangan bencana alam tersebut'
+        },
+        weights: { E: 5, C: 4, B: 3, A: 2, D: 1 },
+        explanation: 'Standar PKD TNI (Komando & Pelaporan Lapangan): Dalam operasi penanggulangan bencana, ketepatan dan akurasi pertukaran laporan lapangan secara real-time adalah kunci keberhasilan koordinasi (5).'
+      },
+      {
+        id: 107, cat: 'TKP',
+        text: 'Anda adalah seorang warga negara yang peduli dengan pelayanan publik yang diberikan oleh pemerintah. Anda melihat bahwa banyak pelayanan publik yang masih kurang memuaskan, seperti kesehatan, pendidikan, transportasi, dan kebersihan. Anda ingin berkontribusi untuk meningkatkan kualitas dan efisiensi pelayanan publik. Apa yang akan Anda lakukan?',
+        options: {
+          A: 'Memberikan masukan dan saran yang konstruktif kepada pihak-pihak terkait tentang pelayanan publik yang Anda terima',
+          B: 'Mengikuti dan mendukung program-program yang ditawarkan oleh pemerintah atau organisasi lain yang bertujuan untuk meningkatkan pelayanan publik',
+          C: 'Menjadi relawan atau sukarelawan dalam kegiatan-kegiatan yang berkaitan dengan pelayanan publik, seperti sosialisasi, survei, atau pengawasan',
+          D: 'Membayar pajak dan retribusi secara tepat dan teratur sebagai bentuk tanggung jawab dan kewajiban sebagai warga negara',
+          E: 'Menyebarkan informasi dan kesadaran kepada masyarakat lain tentang pentingnya partisipasi dalam pelayanan publik'
+        },
+        weights: { C: 5, A: 4, B: 3, D: 2, E: 1 },
+        explanation: 'Aspek Pelayanan Publik: Terlibat langsung sebagai relawan dalam sosialisasi, survei, dan pengawasan pelayanan publik merupakan bentuk kontribusi aktif tertinggi (5).'
+      },
+      {
+        id: 108, cat: 'TKP',
+        text: 'Rina adalah seorang ibu rumah tangga yang memiliki dua anak. Suaminya bekerja sebagai pegawai negeri sipil di kantor pemerintahan. Rina sering mendapat kiriman video atau artikel yang berisi propaganda radikal dari teman-temannya di grup WhatsApp. Rina merasa khawatir jika hal itu akan mempengaruhi pandangan dan sikapnya terhadap negara. Sikap atau tindakan apa yang paling tepat dilakukan oleh Rina?',
+        options: {
+          A: 'Menghapus video atau artikel tersebut dan tidak membagikannya kepada orang lain',
+          B: 'Memblokir atau keluar dari grup WhatsApp yang sering mengirimkan konten radikal',
+          C: 'Melaporkan konten radikal tersebut kepada pihak yang berwenang',
+          D: 'Mencari informasi yang lebih seimbang dan objektif tentang kondisi negara',
+          E: 'Mengajak keluarganya untuk berdiskusi tentang pentingnya menjaga persatuan dan kesatuan bangsa'
+        },
+        weights: { C: 5, E: 4, A: 3, B: 2, D: 1 },
+        explanation: 'Standar PKD TNI (Anti-Radikalisme & Keamanan Siber): Melaporkan penyebaran konten propaganda radikal kepada pihak berwenang memutus mata rantai penyebaran radikalisme secara hukum (5).'
+      },
+      {
+        id: 109, cat: 'TKP',
+        text: 'Anda adalah seorang dokter di sebuah rumah sakit swasta. Anda mendapat kesempatan untuk mengikuti sebuah konferensi internasional tentang penelitian terbaru di bidang kesehatan. Konferensi ini akan diadakan di luar negeri dan membutuhkan biaya yang cukup besar. Anda sangat tertarik untuk mengikuti konferensi ini karena Anda ingin meningkatkan pengetahuan dan keterampilan Anda, serta memperluas jaringan profesional Anda dengan para ahli dari berbagai negara. Namun, Anda juga memiliki kewajiban untuk melayani pasien Anda dan bekerja sama dengan tim medis Anda. Apa yang akan Anda lakukan?',
+        options: {
+          A: 'Anda mengajukan permohonan beasiswa atau sponsor kepada pihak rumah sakit atau organisasi lain yang dapat mendukung partisipasi Anda dalam konferensi tersebut.',
+          B: 'Anda mengeluarkan biaya pribadi untuk mengikuti konferensi tersebut dan mengatur jadwal praktik Anda sehingga tidak mengganggu pelayanan kepada pasien Anda.',
+          C: 'Anda mengundurkan diri dari rumah sakit Anda dan mencari pekerjaan di tempat lain yang lebih mendukung pengembangan karir Anda.',
+          D: 'Anda menunda keikutsertaan Anda dalam konferensi tersebut sampai Anda memiliki cukup dana dan waktu yang memungkinkan Anda untuk berpartisipasi tanpa mengorbankan tanggung jawab Anda.',
+          E: 'Anda memilih untuk tidak mengikuti konferensi tersebut dan fokus pada pekerjaan Anda di rumah sakit, serta mencari sumber belajar lain yang lebih terjangkau dan mudah diakses.'
+        },
+        weights: { A: 5, B: 4, D: 3, E: 2, C: 1 },
+        explanation: 'Aspek Profesionalisme & Jejaring Kerja: Mengajukan dukungan resmi/sponsor kepada rumah sakit menunjukkan transparansi institusional sekaligus upaya pengembangan kompetensi global (5).'
+      },
+      {
+        id: 110, cat: 'TKP',
+        text: 'Anda adalah seorang penerjemah bahasa Jepang-Indonesia yang bekerja di sebuah perusahaan penerbitan. Anda sering mengikuti diskusi dan forum online yang berkaitan dengan pekerjaan Anda, baik untuk meningkatkan kualitas, efisiensi, maupun kreativitas Anda dalam menerjemahkan. Suatu hari, Anda mendapat tugas untuk menerjemahkan sebuah novel Jepang yang populer dan memiliki banyak penggemar. Anda ingin mendapatkan masukan dan saran dari para penerjemah dan pembaca lainnya yang sudah familiar dengan novel tersebut. Apa yang akan Anda lakukan?',
+        options: {
+          A: 'Anda mencari diskusi dan forum online yang khusus membahas novel tersebut, lalu Anda bergabung dan memperkenalkan diri Anda sebagai penerjemah novel tersebut, dan Anda meminta maaf jika ada kesalahan atau ketidaksesuaian dalam terjemahan Anda.',
+          B: 'Anda mencari diskusi dan forum online yang khusus membahas novel tersebut, lalu Anda bergabung dan memperkenalkan diri Anda sebagai penerjemah novel tersebut, dan Anda meminta masukan dan saran dari anggota forum lainnya tentang bagaimana menerjemahkan novel tersebut dengan baik dan benar.',
+          C: 'Anda mencari diskusi dan forum online yang khusus membahas novel tersebut, lalu Anda bergabung dan memperkenalkan diri Anda sebagai penerjemah novel tersebut, dan Anda membagikan beberapa bagian terjemahan Anda yang menurut Anda menarik atau sulit, dan Anda meminta tanggapan atau kritik dari anggota forum lainnya.',
+          D: 'Anda mencari diskusi dan forum online yang khusus membahas novel tersebut, lalu Anda bergabung dan memperkenalkan diri Anda sebagai penerjemah novel tersebut, dan Anda mengajak anggota forum lainnya untuk berdiskusi tentang novel tersebut, baik tentang alur, karakter, tema, maupun gaya bahasanya.',
+          E: 'Anda mencari diskusi dan forum online yang khusus membahas novel tersebut, lalu Anda bergabung dan memperkenalkan diri Anda sebagai penerjemah novel tersebut, dan Anda memberikan apresiasi dan pujian kepada penulis dan penerjemah asli novel tersebut, dan Anda berharap dapat menerjemahkan novel tersebut dengan setia dan menghormati karya aslinya.'
+        },
+        weights: { D: 5, B: 4, E: 3, C: 2, A: 1 },
+        explanation: 'Aspek Jejaring Kerja & Profesionalisme: Mengajak diskusi mendalam mengenai alur, karakter, dan gaya bahasa menghasilkan pemahaman komprehensif tanpa membocorkan naskah terjemahan sebelum terbit (5).'
+      }
+    ];
+
+    // ==================== STATE APLIKASI ====================
+    let state = {
+      userName: '',
+      userNumber: '',
+      userClass: '',
+      currentIndex: 0,
+      answers: {},     // { questionId: 'A'|'B'|'C'|'D'|'E' }
+      doubts: {},      // { questionId: true }
+      filter: 'ALL',   // 'ALL' | 'TWK' | 'TIU' | 'TKP'
+      timeLeft: 100 * 60, // 6000 detik (100 menit)
+      timerInterval: null,
+      isFinished: false
+    };
+
+    const CATEGORY_LABELS = {
+      TWK: 'TWK - Tes Wawasan Kebangsaan',
+      TIU: 'TIU - Tes Intelegensia Umum',
+      TKP: 'TKP - Tes Karakteristik Pribadi (PKD)'
+    };
+
+    // ==================== INISIALISASI & MULAI UJIAN ====================
+    document.getElementById('form-start').addEventListener('submit', function(e) {
+      e.preventDefault();
+      state.userName = document.getElementById('input-nama').value.trim() || 'Peserta Komplid';
+      state.userNumber = document.getElementById('input-nomor').value.trim() || 'KC2026-0001';
+      state.userClass = document.getElementById('input-kelas').value.trim() || 'SKD Final A';
+
+      document.getElementById('header-nama').textContent = state.userName;
+      document.getElementById('header-nomor').textContent = state.userNumber;
+      document.getElementById('header-kelas').textContent = state.userClass;
+
+      document.getElementById('screen-login').classList.add('hidden');
+      document.getElementById('screen-exam').classList.remove('hidden');
+
+      startTimer();
+      renderQuestion();
+      renderNavGrid();
+    });
+
+    // ==================== TIMER 100 MENIT ====================
+    function startTimer() {
+      updateTimerDisplay();
+      state.timerInterval = setInterval(() => {
+        if (state.timeLeft <= 0) {
+          clearInterval(state.timerInterval);
+          finishExam(true);
+          return;
+        }
+        state.timeLeft--;
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(state.timeLeft / 60);
+      const secs = state.timeLeft % 60;
+      const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      const displayEl = document.getElementById('timer-display');
+      const boxEl = document.getElementById('timer-box');
+      displayEl.textContent = formatted;
+
+      if (state.timeLeft < 300) { // Kurang dari 5 menit -> merah berkedip
+        boxEl.classList.remove('bg-slate-900/80', 'border-blue-400/30');
+        boxEl.classList.add('bg-rose-700', 'border-rose-300', 'animate-pulse');
+      }
+    }
+
+    // ==================== RENDER SOAL AKTIF ====================
+    function renderQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      const selected = state.answers[q.id];
+      const isDoubt = !!state.doubts[q.id];
+
+      document.getElementById('q-number-badge').textContent = `Soal No. ${q.id} / 110`;
+      document.getElementById('q-category-badge').textContent = CATEGORY_LABELS[q.cat];
+      document.getElementById('q-text').textContent = q.text;
+
+      // Status badge
+      const statusBadge = document.getElementById('q-status-badge');
+      if (isDoubt) {
+        statusBadge.textContent = 'Ditandai Ragu-ragu';
+        statusBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800';
+      } else if (selected) {
+        statusBadge.textContent = `Terjawab (${selected})`;
+        statusBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
+      } else {
+        statusBadge.textContent = 'Belum Dijawab';
+        statusBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-200 text-slate-700';
+      }
+
+      // Tombol ragu-ragu text
+      document.getElementById('btn-doubt-text').textContent = isDoubt ? 'Hapus Ragu' : 'Ragu-ragu';
+
+      // Visual SVG jika soal 61-65
+      const visualContainer = document.getElementById('q-visual-container');
+      if (FIGURAL_SVGS[q.id]) {
+        visualContainer.innerHTML = FIGURAL_SVGS[q.id];
+        visualContainer.classList.remove('hidden');
+      } else {
+        visualContainer.innerHTML = '';
+        visualContainer.classList.add('hidden');
+      }
+
+      // Render Opsi A - E
+      const optionsContainer = document.getElementById('q-options');
+      optionsContainer.innerHTML = '';
+
+      ['A', 'B', 'C', 'D', 'E'].forEach(optKey => {
+        const isChecked = selected === optKey;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectOption(optKey);
+        btn.className = `w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-start gap-3.5 cursor-pointer ${
+          isChecked
+            ? 'border-blue-600 bg-blue-50/80 shadow-xs'
+            : 'border-slate-200 hover:border-blue-300 hover:bg-slate-50 bg-white'
+        }`;
+
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 transition ${
+            isChecked
+              ? 'bg-blue-600 text-white'
+              : 'bg-slate-100 text-slate-700 border border-slate-300'
+          }">
+            ${optKey}
+          </span>
+          <span class="text-sm sm:text-base text-slate-800 leading-relaxed pt-1 font-medium">
+            ${q.options[optKey]}
+          </span>
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      // Tombol Prev / Next state
+      document.getElementById('btn-prev').disabled = state.currentIndex === 0;
+      const nextBtnText = state.currentIndex === QUESTIONS.length - 1 ? 'Simpan Jawaban' : 'Simpan & Lanjutkan';
+      document.getElementById('btn-next').querySelector('span').textContent = nextBtnText;
+
+      updateCounters();
+      renderNavGrid();
+    }
+
+    function selectOption(optKey) {
+      const q = QUESTIONS[state.currentIndex];
+      state.answers[q.id] = optKey;
+      renderQuestion();
+    }
+
+    function toggleDoubt() {
+      const q = QUESTIONS[state.currentIndex];
+      if (state.doubts[q.id]) {
+        delete state.doubts[q.id];
+      } else {
+        state.doubts[q.id] = true;
+      }
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function skipQuestion() {
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      }
+    }
+
+    function saveAndNext() {
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      } else {
+        renderQuestion();
+      }
+    }
+
+    function goToQuestion(index) {
+      state.currentIndex = index;
+      renderQuestion();
+    }
+
+    // ==================== PANEL NAVIGASI NOMOR ====================
+    function setFilter(cat) {
+      state.filter = cat;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('bg-[#0f294a]', 'text-white');
+        btn.classList.add('text-slate-600');
+      });
+      const activeBtn = document.getElementById(`filter-${cat}`);
+      activeBtn.classList.add('bg-[#0f294a]', 'text-white');
+      activeBtn.classList.remove('text-slate-600');
+      renderNavGrid();
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById('nav-grid');
+      grid.innerHTML = '';
+
+      QUESTIONS.forEach((q, idx) => {
+        if (state.filter !== 'ALL' && q.cat !== state.filter) return;
+
+        const isAnswered = !!state.answers[q.id];
+        const isDoubt = !!state.doubts[q.id];
+        const isActive = idx === state.currentIndex;
+
+        let colorClass = 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100';
+        if (isDoubt) {
+          colorClass = 'bg-amber-400 text-slate-900 border-amber-500 font-extrabold';
+        } else if (isAnswered) {
+          colorClass = 'bg-emerald-600 text-white border-emerald-700 font-bold';
+        }
+
+        const activeRing = isActive ? 'ring-2 ring-blue-600 ring-offset-1 scale-105 z-10' : '';
+
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.onclick = () => goToQuestion(idx);
+        item.className = `h-9 rounded-lg border text-xs font-semibold transition flex items-center justify-center cursor-pointer ${colorClass} ${activeRing}`;
+        item.textContent = q.id;
+        grid.appendChild(item);
+      });
+    }
+
+    function updateCounters() {
+      const answeredCount = Object.keys(state.answers).length;
+      const doubtCount = Object.keys(state.doubts).length;
+      const unansweredCount = QUESTIONS.length - answeredCount;
+
+      document.getElementById('answered-counter').textContent = `${answeredCount} / 110 Dijawab`;
+      document.getElementById('stat-answered').textContent = answeredCount;
+      document.getElementById('stat-doubt').textContent = doubtCount;
+      document.getElementById('stat-unanswered').textContent = unansweredCount;
+    }
+
+    // ==================== MODAL KONFIRMASI & PENILAIAN ====================
+    function openConfirmModal() {
+      const answeredCount = Object.keys(state.answers).length;
+      const unansweredCount = QUESTIONS.length - answeredCount;
+      const doubtCount = Object.keys(state.doubts).length;
+
+      document.getElementById('modal-confirm-text').innerHTML = `
+        Anda telah menjawab <strong>${answeredCount} dari 110 soal</strong> 
+        (${unansweredCount} belum dijawab, ${doubtCount} ditandai ragu-ragu). 
+        Setelah ujian diakhiri, waktu akan dihentikan dan skor SKD Anda akan langsung dihitung.
+      `;
+      document.getElementById('modal-confirm').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('modal-confirm').classList.add('hidden');
+    }
+
+    function finishExam(isTimeout = false) {
+      closeConfirmModal();
+      clearInterval(state.timerInterval);
+      state.isFinished = true;
+
+      // Hitung Skor
+      let twkScore = 0, twkCorrect = 0, twkWrong = 0, twkEmpty = 0;
+      let tiuScore = 0, tiuCorrect = 0, tiuWrong = 0, tiuEmpty = 0;
+      let tkpScore = 0, tkpAnswered = 0;
+
+      QUESTIONS.forEach(q => {
+        const userAns = state.answers[q.id];
+        if (q.cat === 'TWK') {
+          if (!userAns) twkEmpty++;
+          else if (userAns === q.answer) { twkScore += 5; twkCorrect++; }
+          else twkWrong++;
+        } else if (q.cat === 'TIU') {
+          if (!userAns) tiuEmpty++;
+          else if (userAns === q.answer) { tiuScore += 5; tiuCorrect++; }
+          else tiuWrong++;
+        } else if (q.cat === 'TKP') {
+          if (userAns && q.weights[userAns]) {
+            tkpScore += q.weights[userAns];
+            tkpAnswered++;
+          }
+        }
+      });
+
+      const totalScore = twkScore + tiuScore + tkpScore;
+      const passTWK = twkScore >= 65;
+      const passTIU = tiuScore >= 80;
+      const passTKP = tkpScore >= 166;
+      const passAll = passTWK && passTIU && passTKP;
+
+      // Hitung durasi pengerjaan
+      const elapsedSec = (100 * 60) - state.timeLeft;
+      const elMin = Math.floor(elapsedSec / 60);
+      const elSec = elapsedSec % 60;
+
+      // Tampilkan Halaman Hasil
+      document.getElementById('screen-exam').classList.add('hidden');
+      document.getElementById('screen-result').classList.remove('hidden');
+
+      document.getElementById('res-identity').textContent =
+        `Peserta: ${state.userName} (${state.userNumber}) • Kelas: ${state.userClass} • Durasi: ${elMin} menit ${elSec} detik${isTimeout ? ' (Waktu Habis)' : ''}`;
+
+      const banner = document.getElementById('res-status-banner');
+      const statusTitle = document.getElementById('res-status-title');
+      const statusDesc = document.getElementById('res-status-desc');
+
+      if (passAll) {
+        banner.className = 'rounded-2xl p-6 border bg-emerald-50 border-emerald-300 text-emerald-950 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4';
+        statusTitle.textContent = 'LULUS AMBANG BATAS (MEMENUHI SYARAT)';
+        statusTitle.className = 'text-2xl sm:text-3xl font-extrabold mt-1 text-emerald-700';
+        statusDesc.textContent = 'Luar biasa! Nilai TWK, TIU, dan TKP Anda seluruhnya melampaui ambang batas kelulusan.';
+      } else {
+        banner.className = 'rounded-2xl p-6 border bg-rose-50 border-rose-300 text-rose-950 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4';
+        statusTitle.textContent = 'BELUM MEMENUHI AMBANG BATAS';
+        statusTitle.className = 'text-2xl sm:text-3xl font-extrabold mt-1 text-rose-700';
+        statusDesc.textContent = 'Tetap semangat! Evaluasi subtes yang masih di bawah ambang batas melalui pembahasan di bawah ini.';
+      }
+
+      document.getElementById('res-total-score').textContent = totalScore;
+
+      // Update Kartu TWK
+      document.getElementById('score-twk').textContent = twkScore;
+      document.getElementById('bar-twk').style.width = `${Math.min(100, (twkScore / 150) * 100)}%`;
+      document.getElementById('detail-twk').textContent = `Benar: ${twkCorrect} | Salah: ${twkWrong} | Kosong: ${twkEmpty}`;
+      updatePgBadge('badge-pg-twk', passTWK);
+
+      // Update Kartu TIU
+      document.getElementById('score-tiu').textContent = tiuScore;
+      document.getElementById('bar-tiu').style.width = `${Math.min(100, (tiuScore / 175) * 100)}%`;
+      document.getElementById('detail-tiu').textContent = `Benar: ${tiuCorrect} | Salah: ${tiuWrong} | Kosong: ${tiuEmpty}`;
+      updatePgBadge('badge-pg-tiu', passTIU);
+
+      // Update Kartu TKP
+      document.getElementById('score-tkp').textContent = tkpScore;
+      document.getElementById('bar-tkp').style.width = `${Math.min(100, (tkpScore / 225) * 100)}%`;
+      const avgTkp = tkpAnswered > 0 ? (tkpScore / tkpAnswered).toFixed(2) : '0.00';
+      document.getElementById('detail-tkp').textContent = `Terjawab: ${tkpAnswered}/45 | Rata-rata: ${avgTkp} poin/soal`;
+      updatePgBadge('badge-pg-tkp', passTKP);
+
+      renderReview('ALL');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updatePgBadge(id, isPass) {
+      const el = document.getElementById(id);
+      if (isPass) {
+        el.textContent = 'LULUS PG';
+        el.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+      } else {
+        el.textContent = 'TIDAK LULUS PG';
+        el.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800';
+      }
+    }
+
+    // ==================== MODE PEMBAHASAN / REVIEW ====================
+    function renderReview(filterType) {
+      document.querySelectorAll('.rev-filter').forEach(btn => {
+        btn.classList.remove('bg-[#0f294a]', 'text-white');
+        if (btn.id === 'rev-WRONG') {
+          btn.classList.add('bg-rose-100', 'text-rose-700');
+        } else {
+          btn.classList.add('bg-slate-200', 'text-slate-700');
+        }
+      });
+      const activeBtn = document.getElementById(`rev-${filterType}`);
+      activeBtn.classList.remove('bg-slate-200', 'text-slate-700', 'bg-rose-100', 'text-rose-700');
+      activeBtn.classList.add('bg-[#0f294a]', 'text-white');
+
+      const list = document.getElementById('review-list');
+      list.innerHTML = '';
+
+      QUESTIONS.forEach(q => {
+        const userAns = state.answers[q.id];
+        let isOptimal = false;
+
+        if (q.cat === 'TKP') {
+          isOptimal = userAns && q.weights[userAns] === 5;
+        } else {
+          isOptimal = userAns === q.answer;
+        }
+
+        if (filterType === 'TWK' && q.cat !== 'TWK') return;
+        if (filterType === 'TIU' && q.cat !== 'TIU') return;
+        if (filterType === 'TKP' && q.cat !== 'TKP') return;
+        if (filterType === 'WRONG' && isOptimal) return;
+
+        const card = document.createElement('div');
+        card.className = 'pt-5 first:pt-0 space-y-3';
+
+        let statusPill = '';
+        if (q.cat === 'TKP') {
+          const pts = userAns ? q.weights[userAns] : 0;
+          statusPill = pts === 5
+            ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Poin Maksimal (+5)</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Poin Anda: +${pts}</span>`;
+        } else {
+          statusPill = isOptimal
+            ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Benar (+5)</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">${userAns ? 'Salah (0)' : 'Kosong (0)'}</span>`;
+        }
+
+        let optionsHtml = '';
+        ['A', 'B', 'C', 'D', 'E'].forEach(k => {
+          const isUser = userAns === k;
+          const isKey = q.cat === 'TKP' ? q.weights[k] === 5 : q.answer === k;
+
+          let rowStyle = 'border-slate-200 bg-white text-slate-700';
+          if (isKey) {
+            rowStyle = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+          } else if (isUser && !isKey) {
+            rowStyle = 'border-rose-400 bg-rose-50 text-rose-950';
+          }
+
+          const scoreTag = q.cat === 'TKP'
+            ? `<span class="ml-auto shrink-0 text-xs font-bold px-2 py-0.5 rounded ${q.weights[k] === 5 ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'}">Poin ${q.weights[k]}</span>`
+            : (isKey ? `<span class="ml-auto shrink-0 text-xs font-bold px-2 py-0.5 rounded bg-emerald-600 text-white">Kunci</span>` : '');
+
+          const userTag = isUser
+            ? `<span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded bg-blue-600 text-white">Jawaban Anda</span>`
+            : '';
+
+          optionsHtml += `
+            <div class="p-2.5 rounded-xl border text-xs sm:text-sm flex items-start gap-2.5 ${rowStyle}">
+              <span class="font-bold shrink-0">${k}.</span>
+              <span class="flex-1">${q.options[k]}</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${userTag}
+                ${scoreTag}
+              </div>
+            </div>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-sm text-[#0f294a]">No. ${q.id}</span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${q.cat}</span>
+            </div>
+            ${statusPill}
+          </div>
+          <p class="text-sm text-slate-800 whitespace-pre-line leading-relaxed font-medium">${q.text}</p>
+          ${FIGURAL_SVGS[q.id] ? `<div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex flex-col items-center">${FIGURAL_SVGS[q.id]}</div>` : ''}
+          <div class="space-y-1.5">${optionsHtml}</div>
+          <div class="bg-blue-50/80 border border-blue-200 rounded-xl p-3 text-xs sm:text-sm text-blue-950">
+            <span class="font-bold">Pembahasan:</span> ${q.explanation}
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function restartExam() {
+      state.currentIndex = 0;
+      state.answers = {};
+      state.doubts = {};
+      state.filter = 'ALL';
+      state.timeLeft = 100 * 60;
+      state.isFinished = false;
+
+      const boxEl = document.getElementById('timer-box');
+      boxEl.className = 'bg-slate-900/80 border border-blue-400/30 px-3.5 py-1.5 rounded-xl flex items-center gap-2';
+
+      document.getElementById('screen-result').classList.add('hidden');
+      document.getElementById('screen-login').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
